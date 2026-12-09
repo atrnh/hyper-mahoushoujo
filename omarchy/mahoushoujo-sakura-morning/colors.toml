@@ -1,0 +1,38 @@
+# Mahou Shoujo Sakura Morning for Omarchy
+# Warm pink paper background. The original colors, deepened so they're easier to read.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+mode = "light"
+
+accent = "#e0559a"
+selection = "#f2d4e2"
+selection_background = "#f2d4e2"
+selection_foreground = "#4a3540"
+cursor = "#ff71b5"
+muted = "#a0889a"
+
+background = "#fff4f8"
+dark_background = "#f9e6ee"
+darker_background = "#f4d9e5"
+lighter_background = "#f2d4e2"
+
+foreground = "#4a3540"
+dark_foreground = "#a0889a"
+light_foreground = "#7a7090"
+bright_foreground = "#3d3550"
+
+red = "#e0559a"
+yellow = "#b47a1c"
+orange = "#975a10"
+green = "#1a9e96"
+cyan = "#b0679e"
+blue = "#3a92c4"
+magenta = "#8a6fd0"
+brown = "#744926"
+
+bright_red = "#c2307a"
+bright_yellow = "#975a10"
+bright_green = "#0b7680"
+bright_cyan = "#a63d80"
+bright_blue = "#2b6a96"
+bright_magenta = "#6a4cc0"

@@ -1,0 +1,24 @@
+# Mahou Shoujo Neon Transformation (Base16)
+# Near-black background with saturated, glowing colors.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+system: "base16"
+name: "Mahou Shoujo Neon Transformation"
+author: "Ashley Trinh"
+variant: "dark"
+palette:
+  base00: "#141016"
+  base01: "#1f1923"
+  base02: "#2a2230"
+  base03: "#6f5f78"
+  base04: "#d8cfe0"
+  base05: "#fbeef4"
+  base06: "#fdf6fa"
+  base07: "#ffffff"
+  base08: "#ff5fa8"
+  base09: "#ffb057"
+  base0A: "#ffb057"
+  base0B: "#2fe0d2"
+  base0C: "#e078c0"
+  base0D: "#4fc8ff"
+  base0E: "#9f8cff"
+  base0F: "#f4a8dc"

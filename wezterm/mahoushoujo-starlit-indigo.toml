@@ -1,0 +1,42 @@
+# Mahou Shoujo Starlit Indigo for WezTerm
+# Deep indigo background with the light theme's pastels kept as the everyday colors.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[metadata]
+name = "Mahou Shoujo Starlit Indigo"
+author = "Ashley Trinh"
+origin_url = "https://github.com/atrnh/hyper-mahoushoujo"
+aliases = ["mahoushoujo-starlit-indigo"]
+
+[colors]
+foreground = "#e6e4ff"
+background = "#1c1b3a"
+cursor_bg = "#abc8ff"
+cursor_border = "#abc8ff"
+cursor_fg = "#1c1b3a"
+selection_bg = "#2e2c5c"
+selection_fg = "#e6e4ff"
+split = "#6b6aa8"
+compose_cursor = "#abc8ff"
+
+ansi = [
+  "#2e2c5c",
+  "#ff98c5",
+  "#54d7d0",
+  "#fcd198",
+  "#93e0ff",
+  "#9999db",
+  "#c9acca",
+  "#c4c2ee",
+]
+
+brights = [
+  "#6b6aa8",
+  "#ffb8d8",
+  "#8beee6",
+  "#ffe6c2",
+  "#c2eeff",
+  "#bdb8f5",
+  "#f0a6cf",
+  "#ffffff",
+]

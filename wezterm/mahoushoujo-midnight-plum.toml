@@ -1,0 +1,42 @@
+# Mahou Shoujo Midnight Plum for WezTerm
+# Deep plum background. The light theme's saturated colors become the everyday colors, and its pastels become the bright ones.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[metadata]
+name = "Mahou Shoujo Midnight Plum"
+author = "Ashley Trinh"
+origin_url = "https://github.com/atrnh/hyper-mahoushoujo"
+aliases = ["mahoushoujo-midnight-plum"]
+
+[colors]
+foreground = "#eadff0"
+background = "#241b2f"
+cursor_bg = "#ff98c5"
+cursor_border = "#ff98c5"
+cursor_fg = "#241b2f"
+selection_bg = "#3a2f4a"
+selection_fg = "#eadff0"
+split = "#7a6d94"
+compose_cursor = "#ff71b5"
+
+ansi = [
+  "#3a2f4a",
+  "#ff71b5",
+  "#27b2ca",
+  "#fca760",
+  "#6693b3",
+  "#9999db",
+  "#d56fa9",
+  "#c9c3e6",
+]
+
+brights = [
+  "#7a6d94",
+  "#ff98c5",
+  "#54d7d0",
+  "#fcd198",
+  "#93e0ff",
+  "#c4b5ff",
+  "#c9acca",
+  "#ffffff",
+]

@@ -1,0 +1,32 @@
+# Mahou Shoujo Sakura Morning palette for Starship
+# Warm pink paper background. The original colors, deepened so they're easier to read.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+#
+# Add `palette = "mahoushoujo-sakura-morning"` at the top of ~/.config/starship.toml
+# and paste the table below into it.
+
+[palettes.mahoushoujo-sakura-morning]
+background = "#fff4f8"
+surface = "#f9e6ee"
+selection = "#f2d4e2"
+muted = "#a0889a"
+foreground = "#4a3540"
+accent = "#e0559a"
+cursor = "#ff71b5"
+
+black = "#f2d4e2"
+red = "#e0559a"
+green = "#1a9e96"
+yellow = "#b47a1c"
+blue = "#3a92c4"
+magenta = "#8a6fd0"
+cyan = "#b0679e"
+white = "#7a7090"
+bright_black = "#a0889a"
+bright_red = "#c2307a"
+bright_green = "#0b7680"
+bright_yellow = "#975a10"
+bright_blue = "#2b6a96"
+bright_magenta = "#6a4cc0"
+bright_cyan = "#a63d80"
+bright_white = "#3d3550"

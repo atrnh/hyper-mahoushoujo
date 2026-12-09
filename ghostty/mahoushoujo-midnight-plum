@@ -1,0 +1,27 @@
+# Mahou Shoujo Midnight Plum for Ghostty
+# Deep plum background. The light theme's saturated colors become the everyday colors, and its pastels become the bright ones.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+background = #241b2f
+foreground = #eadff0
+cursor-color = #ff98c5
+cursor-text = #241b2f
+selection-background = #3a2f4a
+selection-foreground = #eadff0
+
+palette = 0=#3a2f4a
+palette = 1=#ff71b5
+palette = 2=#27b2ca
+palette = 3=#fca760
+palette = 4=#6693b3
+palette = 5=#9999db
+palette = 6=#d56fa9
+palette = 7=#c9c3e6
+palette = 8=#7a6d94
+palette = 9=#ff98c5
+palette = 10=#54d7d0
+palette = 11=#fcd198
+palette = 12=#93e0ff
+palette = 13=#c4b5ff
+palette = 14=#c9acca
+palette = 15=#ffffff

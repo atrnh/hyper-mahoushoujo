@@ -1,0 +1,38 @@
+# Mahou Shoujo Neon Transformation for Omarchy
+# Near-black background with saturated, glowing colors.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+mode = "dark"
+
+accent = "#ff5fa8"
+selection = "#2a2230"
+selection_background = "#2a2230"
+selection_foreground = "#fbeef4"
+cursor = "#ff71b5"
+muted = "#6f5f78"
+
+background = "#141016"
+dark_background = "#0f0c10"
+darker_background = "#0b090c"
+lighter_background = "#2a2230"
+
+foreground = "#fbeef4"
+dark_foreground = "#6f5f78"
+light_foreground = "#d8cfe0"
+bright_foreground = "#ffffff"
+
+red = "#ff5fa8"
+yellow = "#ffb057"
+orange = "#ffb057"
+green = "#2fe0d2"
+cyan = "#e078c0"
+blue = "#4fc8ff"
+magenta = "#9f8cff"
+brown = "#8a6036"
+
+bright_red = "#ff8cc6"
+bright_yellow = "#ffd59a"
+bright_green = "#7ff5ec"
+bright_cyan = "#f4a8dc"
+bright_blue = "#93e0ff"
+bright_magenta = "#c2b6ff"

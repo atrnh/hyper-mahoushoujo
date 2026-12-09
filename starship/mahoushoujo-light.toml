@@ -1,0 +1,32 @@
+# Mahou Shoujo Light palette for Starship
+# The original light theme.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+#
+# Add `palette = "mahoushoujo-light"` at the top of ~/.config/starship.toml
+# and paste the table below into it.
+
+[palettes.mahoushoujo-light]
+background = "#ffffff"
+surface = "#eff4ff"
+selection = "#dce7ff"
+muted = "#a1a2fb"
+foreground = "#453d40"
+accent = "#ff71b5"
+cursor = "#abc8ff"
+
+black = "#abc8ff"
+red = "#ff98c5"
+green = "#54d7d0"
+yellow = "#fcd198"
+blue = "#93e0ff"
+magenta = "#9999db"
+cyan = "#c9acca"
+white = "#807dc3"
+bright_black = "#a1a2fb"
+bright_red = "#ff71b5"
+bright_green = "#27b2ca"
+bright_yellow = "#fca760"
+bright_blue = "#6693b3"
+bright_magenta = "#7d69d2"
+bright_cyan = "#d56fa9"
+bright_white = "#3a3690"

@@ -1,0 +1,38 @@
+# Mahou Shoujo Midnight Plum for Omarchy
+# Deep plum background. The light theme's saturated colors become the everyday colors, and its pastels become the bright ones.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+mode = "dark"
+
+accent = "#ff71b5"
+selection = "#3a2f4a"
+selection_background = "#3a2f4a"
+selection_foreground = "#eadff0"
+cursor = "#ff98c5"
+muted = "#7a6d94"
+
+background = "#241b2f"
+dark_background = "#1b1423"
+darker_background = "#140f1a"
+lighter_background = "#3a2f4a"
+
+foreground = "#eadff0"
+dark_foreground = "#7a6d94"
+light_foreground = "#c9c3e6"
+bright_foreground = "#ffffff"
+
+red = "#ff71b5"
+yellow = "#fca760"
+orange = "#fca760"
+green = "#27b2ca"
+cyan = "#d56fa9"
+blue = "#6693b3"
+magenta = "#9999db"
+brown = "#906148"
+
+bright_red = "#ff98c5"
+bright_yellow = "#fcd198"
+bright_green = "#54d7d0"
+bright_cyan = "#c9acca"
+bright_blue = "#93e0ff"
+bright_magenta = "#c4b5ff"

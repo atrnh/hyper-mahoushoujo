@@ -1,0 +1,35 @@
+# Mahou Shoujo Light for Alacritty
+# The original light theme.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[colors.primary]
+background = "#ffffff"
+foreground = "#453d40"
+
+[colors.cursor]
+text = "#453d40"
+cursor = "#abc8ff"
+
+[colors.selection]
+text = "#453d40"
+background = "#dce7ff"
+
+[colors.normal]
+black = "#abc8ff"
+red = "#ff98c5"
+green = "#54d7d0"
+yellow = "#fcd198"
+blue = "#93e0ff"
+magenta = "#9999db"
+cyan = "#c9acca"
+white = "#807dc3"
+
+[colors.bright]
+black = "#a1a2fb"
+red = "#ff71b5"
+green = "#27b2ca"
+yellow = "#fca760"
+blue = "#6693b3"
+magenta = "#7d69d2"
+cyan = "#d56fa9"
+white = "#3a3690"

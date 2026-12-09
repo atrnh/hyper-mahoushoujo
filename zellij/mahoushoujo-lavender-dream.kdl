@@ -1,0 +1,131 @@
+// Mahou Shoujo Lavender Dream for Zellij (0.42+)
+// Pale lavender background with a deep indigo foreground, leaning toward blue and violet.
+// Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+themes {
+    mahoushoujo-lavender-dream {
+        text_unselected {
+            base 47 42 85
+            background 234 230 251
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        text_selected {
+            base 47 42 85
+            background 221 216 247
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        ribbon_selected {
+            base 245 242 255
+            background 132 102 224
+            emphasis_0 245 242 255
+            emphasis_1 245 242 255
+            emphasis_2 245 242 255
+            emphasis_3 245 242 255
+        }
+        ribbon_unselected {
+            base 47 42 85
+            background 221 216 247
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        table_title {
+            base 132 102 224
+            background 234 230 251
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        table_cell_selected {
+            base 47 42 85
+            background 221 216 247
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        table_cell_unselected {
+            base 47 42 85
+            background 234 230 251
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        list_selected {
+            base 47 42 85
+            background 221 216 247
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        list_unselected {
+            base 47 42 85
+            background 234 230 251
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        frame_selected {
+            base 132 102 224
+            background 0
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        frame_highlight {
+            base 132 102 224
+            background 0
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        frame_unselected {
+            base 137 132 174
+            background 0
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 22 120 115
+            emphasis_3 100 70 200
+        }
+        exit_code_success {
+            base 42 157 143
+            background 0
+            emphasis_0 46 98 168
+            emphasis_1 234 230 251
+            emphasis_2 100 70 200
+            emphasis_3 22 120 115
+        }
+        exit_code_error {
+            base 224 90 142
+            background 0
+            emphasis_0 194 58 114
+            emphasis_1 46 98 168
+            emphasis_2 100 70 200
+            emphasis_3 22 120 115
+        }
+        multiplayer_user_colors {
+            player_1 132 102 224
+            player_2 74 134 208
+            player_3 42 157 143
+            player_4 176 122 26
+            player_5 164 108 192
+            player_6 224 90 142
+            player_7 100 70 200
+            player_8 46 98 168
+            player_9 22 120 115
+            player_10 194 58 114
+        }
+    }
+}

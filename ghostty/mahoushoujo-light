@@ -1,0 +1,27 @@
+# Mahou Shoujo Light for Ghostty
+# The original light theme.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+background = #ffffff
+foreground = #453d40
+cursor-color = #abc8ff
+cursor-text = #453d40
+selection-background = #dce7ff
+selection-foreground = #453d40
+
+palette = 0=#abc8ff
+palette = 1=#ff98c5
+palette = 2=#54d7d0
+palette = 3=#fcd198
+palette = 4=#93e0ff
+palette = 5=#9999db
+palette = 6=#c9acca
+palette = 7=#807dc3
+palette = 8=#a1a2fb
+palette = 9=#ff71b5
+palette = 10=#27b2ca
+palette = 11=#fca760
+palette = 12=#6693b3
+palette = 13=#7d69d2
+palette = 14=#d56fa9
+palette = 15=#3a3690

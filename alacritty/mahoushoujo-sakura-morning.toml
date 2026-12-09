@@ -1,0 +1,35 @@
+# Mahou Shoujo Sakura Morning for Alacritty
+# Warm pink paper background. The original colors, deepened so they're easier to read.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[colors.primary]
+background = "#fff4f8"
+foreground = "#4a3540"
+
+[colors.cursor]
+text = "#4a3540"
+cursor = "#ff71b5"
+
+[colors.selection]
+text = "#4a3540"
+background = "#f2d4e2"
+
+[colors.normal]
+black = "#f2d4e2"
+red = "#e0559a"
+green = "#1a9e96"
+yellow = "#b47a1c"
+blue = "#3a92c4"
+magenta = "#8a6fd0"
+cyan = "#b0679e"
+white = "#7a7090"
+
+[colors.bright]
+black = "#a0889a"
+red = "#c2307a"
+green = "#0b7680"
+yellow = "#975a10"
+blue = "#2b6a96"
+magenta = "#6a4cc0"
+cyan = "#a63d80"
+white = "#3d3550"

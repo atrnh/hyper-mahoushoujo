@@ -1,0 +1,32 @@
+# Mahou Shoujo Starlit Indigo palette for Starship
+# Deep indigo background with the light theme's pastels kept as the everyday colors.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+#
+# Add `palette = "mahoushoujo-starlit-indigo"` at the top of ~/.config/starship.toml
+# and paste the table below into it.
+
+[palettes.mahoushoujo-starlit-indigo]
+background = "#1c1b3a"
+surface = "#2e2c5c"
+selection = "#2e2c5c"
+muted = "#6b6aa8"
+foreground = "#e6e4ff"
+accent = "#abc8ff"
+cursor = "#abc8ff"
+
+black = "#2e2c5c"
+red = "#ff98c5"
+green = "#54d7d0"
+yellow = "#fcd198"
+blue = "#93e0ff"
+magenta = "#9999db"
+cyan = "#c9acca"
+white = "#c4c2ee"
+bright_black = "#6b6aa8"
+bright_red = "#ffb8d8"
+bright_green = "#8beee6"
+bright_yellow = "#ffe6c2"
+bright_blue = "#c2eeff"
+bright_magenta = "#bdb8f5"
+bright_cyan = "#f0a6cf"
+bright_white = "#ffffff"

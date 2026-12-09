@@ -1,0 +1,24 @@
+# Mahou Shoujo Midnight Plum (Base16)
+# Deep plum background. The light theme's saturated colors become the everyday colors, and its pastels become the bright ones.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+system: "base16"
+name: "Mahou Shoujo Midnight Plum"
+author: "Ashley Trinh"
+variant: "dark"
+palette:
+  base00: "#241b2f"
+  base01: "#2f253c"
+  base02: "#3a2f4a"
+  base03: "#7a6d94"
+  base04: "#c9c3e6"
+  base05: "#eadff0"
+  base06: "#f4eff8"
+  base07: "#ffffff"
+  base08: "#ff71b5"
+  base09: "#fca760"
+  base0A: "#fca760"
+  base0B: "#27b2ca"
+  base0C: "#d56fa9"
+  base0D: "#6693b3"
+  base0E: "#9999db"
+  base0F: "#c9acca"

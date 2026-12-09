@@ -1,0 +1,35 @@
+# Mahou Shoujo Lavender Dream for Alacritty
+# Pale lavender background with a deep indigo foreground, leaning toward blue and violet.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[colors.primary]
+background = "#f5f2ff"
+foreground = "#2f2a55"
+
+[colors.cursor]
+text = "#2f2a55"
+cursor = "#9999db"
+
+[colors.selection]
+text = "#2f2a55"
+background = "#ddd8f7"
+
+[colors.normal]
+black = "#ddd8f7"
+red = "#e05a8e"
+green = "#2a9d8f"
+yellow = "#b07a1a"
+blue = "#4a86d0"
+magenta = "#8466e0"
+cyan = "#a46cc0"
+white = "#6f6a99"
+
+[colors.bright]
+black = "#8984ae"
+red = "#c23a72"
+green = "#167873"
+yellow = "#935a12"
+blue = "#2e62a8"
+magenta = "#6446c8"
+cyan = "#8a4aa8"
+white = "#2f2a55"
