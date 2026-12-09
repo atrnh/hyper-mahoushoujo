@@ -1,0 +1,35 @@
+# Mahou Shoujo Starlit Indigo for Alacritty
+# Deep indigo background with the light theme's pastels kept as the everyday colors.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[colors.primary]
+background = "#1c1b3a"
+foreground = "#e6e4ff"
+
+[colors.cursor]
+text = "#1c1b3a"
+cursor = "#abc8ff"
+
+[colors.selection]
+text = "#e6e4ff"
+background = "#2e2c5c"
+
+[colors.normal]
+black = "#2e2c5c"
+red = "#ff98c5"
+green = "#54d7d0"
+yellow = "#fcd198"
+blue = "#93e0ff"
+magenta = "#9999db"
+cyan = "#c9acca"
+white = "#c4c2ee"
+
+[colors.bright]
+black = "#6b6aa8"
+red = "#ffb8d8"
+green = "#8beee6"
+yellow = "#ffe6c2"
+blue = "#c2eeff"
+magenta = "#bdb8f5"
+cyan = "#f0a6cf"
+white = "#ffffff"

@@ -1,0 +1,24 @@
+# Mahou Shoujo Lavender Dream (Base16)
+# Pale lavender background with a deep indigo foreground, leaning toward blue and violet.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+system: "base16"
+name: "Mahou Shoujo Lavender Dream"
+author: "Ashley Trinh"
+variant: "light"
+palette:
+  base00: "#f5f2ff"
+  base01: "#eae6fb"
+  base02: "#ddd8f7"
+  base03: "#8984ae"
+  base04: "#6f6a99"
+  base05: "#2f2a55"
+  base06: "#2f2a55"
+  base07: "#2f2a55"
+  base08: "#e05a8e"
+  base09: "#935a12"
+  base0A: "#b07a1a"
+  base0B: "#2a9d8f"
+  base0C: "#a46cc0"
+  base0D: "#4a86d0"
+  base0E: "#8466e0"
+  base0F: "#8a4aa8"

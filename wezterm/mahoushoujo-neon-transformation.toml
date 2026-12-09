@@ -1,0 +1,42 @@
+# Mahou Shoujo Neon Transformation for WezTerm
+# Near-black background with saturated, glowing colors.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[metadata]
+name = "Mahou Shoujo Neon Transformation"
+author = "Ashley Trinh"
+origin_url = "https://github.com/atrnh/hyper-mahoushoujo"
+aliases = ["mahoushoujo-neon-transformation"]
+
+[colors]
+foreground = "#fbeef4"
+background = "#141016"
+cursor_bg = "#ff71b5"
+cursor_border = "#ff71b5"
+cursor_fg = "#141016"
+selection_bg = "#2a2230"
+selection_fg = "#fbeef4"
+split = "#6f5f78"
+compose_cursor = "#ff5fa8"
+
+ansi = [
+  "#2a2230",
+  "#ff5fa8",
+  "#2fe0d2",
+  "#ffb057",
+  "#4fc8ff",
+  "#9f8cff",
+  "#e078c0",
+  "#d8cfe0",
+]
+
+brights = [
+  "#6f5f78",
+  "#ff8cc6",
+  "#7ff5ec",
+  "#ffd59a",
+  "#93e0ff",
+  "#c2b6ff",
+  "#f4a8dc",
+  "#ffffff",
+]

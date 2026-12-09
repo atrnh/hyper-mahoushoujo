@@ -1,0 +1,38 @@
+# Mahou Shoujo Moon Prism for Omarchy
+# The original light theme: pure white with airy pastel accents.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+mode = "light"
+
+accent = "#ff71b5"
+selection = "#dce7ff"
+selection_background = "#dce7ff"
+selection_foreground = "#453d40"
+cursor = "#abc8ff"
+muted = "#a1a2fb"
+
+background = "#ffffff"
+dark_background = "#eff4ff"
+darker_background = "#e1ebff"
+lighter_background = "#dce7ff"
+
+foreground = "#453d40"
+dark_foreground = "#a1a2fb"
+light_foreground = "#807dc3"
+bright_foreground = "#3a3690"
+
+red = "#ff98c5"
+yellow = "#fcd198"
+orange = "#fca760"
+green = "#54d7d0"
+cyan = "#c9acca"
+blue = "#93e0ff"
+magenta = "#9999db"
+brown = "#aa7752"
+
+bright_red = "#ff71b5"
+bright_yellow = "#fca760"
+bright_green = "#27b2ca"
+bright_cyan = "#d56fa9"
+bright_blue = "#6693b3"
+bright_magenta = "#7d69d2"

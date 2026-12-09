@@ -1,0 +1,131 @@
+// Mahou Shoujo Moon Prism for Zellij (0.42+)
+// The original light theme: pure white with airy pastel accents.
+// Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+themes {
+    mahoushoujo-moon-prism {
+        text_unselected {
+            base 69 61 64
+            background 239 244 255
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        text_selected {
+            base 69 61 64
+            background 220 231 255
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        ribbon_selected {
+            base 69 61 64
+            background 255 113 181
+            emphasis_0 58 54 144
+            emphasis_1 69 61 64
+            emphasis_2 58 54 144
+            emphasis_3 69 61 64
+        }
+        ribbon_unselected {
+            base 69 61 64
+            background 220 231 255
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        table_title {
+            base 255 113 181
+            background 239 244 255
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        table_cell_selected {
+            base 69 61 64
+            background 220 231 255
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        table_cell_unselected {
+            base 69 61 64
+            background 239 244 255
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        list_selected {
+            base 69 61 64
+            background 220 231 255
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        list_unselected {
+            base 69 61 64
+            background 239 244 255
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        frame_selected {
+            base 255 113 181
+            background 0
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        frame_highlight {
+            base 153 153 219
+            background 0
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        frame_unselected {
+            base 161 162 251
+            background 0
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 39 178 202
+            emphasis_3 125 105 210
+        }
+        exit_code_success {
+            base 84 215 208
+            background 0
+            emphasis_0 102 147 179
+            emphasis_1 239 244 255
+            emphasis_2 125 105 210
+            emphasis_3 39 178 202
+        }
+        exit_code_error {
+            base 255 152 197
+            background 0
+            emphasis_0 255 113 181
+            emphasis_1 102 147 179
+            emphasis_2 125 105 210
+            emphasis_3 39 178 202
+        }
+        multiplayer_user_colors {
+            player_1 153 153 219
+            player_2 147 224 255
+            player_3 84 215 208
+            player_4 252 209 152
+            player_5 201 172 202
+            player_6 255 152 197
+            player_7 125 105 210
+            player_8 102 147 179
+            player_9 39 178 202
+            player_10 255 113 181
+        }
+    }
+}

@@ -1,0 +1,35 @@
+# Mahou Shoujo Midnight Plum for Alacritty
+# Deep plum background. The light theme's saturated colors become the everyday colors, and its pastels become the bright ones.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[colors.primary]
+background = "#241b2f"
+foreground = "#eadff0"
+
+[colors.cursor]
+text = "#241b2f"
+cursor = "#ff98c5"
+
+[colors.selection]
+text = "#eadff0"
+background = "#3a2f4a"
+
+[colors.normal]
+black = "#3a2f4a"
+red = "#ff71b5"
+green = "#27b2ca"
+yellow = "#fca760"
+blue = "#6693b3"
+magenta = "#9999db"
+cyan = "#d56fa9"
+white = "#c9c3e6"
+
+[colors.bright]
+black = "#7a6d94"
+red = "#ff98c5"
+green = "#54d7d0"
+yellow = "#fcd198"
+blue = "#93e0ff"
+magenta = "#c4b5ff"
+cyan = "#c9acca"
+white = "#ffffff"

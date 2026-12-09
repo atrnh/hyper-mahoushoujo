@@ -1,0 +1,32 @@
+# Mahou Shoujo Lavender Dream palette for Starship
+# Pale lavender background with a deep indigo foreground, leaning toward blue and violet.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+#
+# Add `palette = "mahoushoujo-lavender-dream"` at the top of ~/.config/starship.toml
+# and paste the table below into it.
+
+[palettes.mahoushoujo-lavender-dream]
+background = "#f5f2ff"
+surface = "#eae6fb"
+selection = "#ddd8f7"
+muted = "#8984ae"
+foreground = "#2f2a55"
+accent = "#8466e0"
+cursor = "#9999db"
+
+black = "#ddd8f7"
+red = "#e05a8e"
+green = "#2a9d8f"
+yellow = "#b07a1a"
+blue = "#4a86d0"
+magenta = "#8466e0"
+cyan = "#a46cc0"
+white = "#6f6a99"
+bright_black = "#8984ae"
+bright_red = "#c23a72"
+bright_green = "#167873"
+bright_yellow = "#935a12"
+bright_blue = "#2e62a8"
+bright_magenta = "#6446c8"
+bright_cyan = "#8a4aa8"
+bright_white = "#2f2a55"

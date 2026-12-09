@@ -1,0 +1,131 @@
+// Mahou Shoujo Sakura Morning for Zellij (0.42+)
+// Warm pink paper background. The original colors, deepened so they're easier to read.
+// Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+themes {
+    mahoushoujo-sakura-morning {
+        text_unselected {
+            base 74 53 64
+            background 249 230 238
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        text_selected {
+            base 74 53 64
+            background 242 212 226
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        ribbon_selected {
+            base 255 244 248
+            background 224 85 154
+            emphasis_0 255 244 248
+            emphasis_1 255 244 248
+            emphasis_2 255 244 248
+            emphasis_3 255 244 248
+        }
+        ribbon_unselected {
+            base 74 53 64
+            background 242 212 226
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        table_title {
+            base 224 85 154
+            background 249 230 238
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        table_cell_selected {
+            base 74 53 64
+            background 242 212 226
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        table_cell_unselected {
+            base 74 53 64
+            background 249 230 238
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        list_selected {
+            base 74 53 64
+            background 242 212 226
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        list_unselected {
+            base 74 53 64
+            background 249 230 238
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        frame_selected {
+            base 224 85 154
+            background 0
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        frame_highlight {
+            base 138 111 208
+            background 0
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        frame_unselected {
+            base 160 136 154
+            background 0
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 11 118 128
+            emphasis_3 106 76 192
+        }
+        exit_code_success {
+            base 26 158 150
+            background 0
+            emphasis_0 43 106 150
+            emphasis_1 249 230 238
+            emphasis_2 106 76 192
+            emphasis_3 11 118 128
+        }
+        exit_code_error {
+            base 224 85 154
+            background 0
+            emphasis_0 194 48 122
+            emphasis_1 43 106 150
+            emphasis_2 106 76 192
+            emphasis_3 11 118 128
+        }
+        multiplayer_user_colors {
+            player_1 138 111 208
+            player_2 58 146 196
+            player_3 26 158 150
+            player_4 180 122 28
+            player_5 176 103 158
+            player_6 224 85 154
+            player_7 106 76 192
+            player_8 43 106 150
+            player_9 11 118 128
+            player_10 194 48 122
+        }
+    }
+}

@@ -1,0 +1,27 @@
+# Mahou Shoujo Lavender Dream for Ghostty
+# Pale lavender background with a deep indigo foreground, leaning toward blue and violet.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+background = #f5f2ff
+foreground = #2f2a55
+cursor-color = #9999db
+cursor-text = #2f2a55
+selection-background = #ddd8f7
+selection-foreground = #2f2a55
+
+palette = 0=#ddd8f7
+palette = 1=#e05a8e
+palette = 2=#2a9d8f
+palette = 3=#b07a1a
+palette = 4=#4a86d0
+palette = 5=#8466e0
+palette = 6=#a46cc0
+palette = 7=#6f6a99
+palette = 8=#8984ae
+palette = 9=#c23a72
+palette = 10=#167873
+palette = 11=#935a12
+palette = 12=#2e62a8
+palette = 13=#6446c8
+palette = 14=#8a4aa8
+palette = 15=#2f2a55

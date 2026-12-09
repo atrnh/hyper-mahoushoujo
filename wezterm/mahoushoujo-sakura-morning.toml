@@ -1,0 +1,42 @@
+# Mahou Shoujo Sakura Morning for WezTerm
+# Warm pink paper background. The original colors, deepened so they're easier to read.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[metadata]
+name = "Mahou Shoujo Sakura Morning"
+author = "Ashley Trinh"
+origin_url = "https://github.com/atrnh/hyper-mahoushoujo"
+aliases = ["mahoushoujo-sakura-morning"]
+
+[colors]
+foreground = "#4a3540"
+background = "#fff4f8"
+cursor_bg = "#ff71b5"
+cursor_border = "#ff71b5"
+cursor_fg = "#4a3540"
+selection_bg = "#f2d4e2"
+selection_fg = "#4a3540"
+split = "#a0889a"
+compose_cursor = "#e0559a"
+
+ansi = [
+  "#f2d4e2",
+  "#e0559a",
+  "#1a9e96",
+  "#b47a1c",
+  "#3a92c4",
+  "#8a6fd0",
+  "#b0679e",
+  "#7a7090",
+]
+
+brights = [
+  "#a0889a",
+  "#c2307a",
+  "#0b7680",
+  "#975a10",
+  "#2b6a96",
+  "#6a4cc0",
+  "#a63d80",
+  "#3d3550",
+]

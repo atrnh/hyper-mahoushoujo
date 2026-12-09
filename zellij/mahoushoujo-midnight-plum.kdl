@@ -1,0 +1,131 @@
+// Mahou Shoujo Midnight Plum for Zellij (0.42+)
+// Deep plum background. The light theme's saturated colors become the everyday colors, and its pastels become the bright ones.
+// Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+themes {
+    mahoushoujo-midnight-plum {
+        text_unselected {
+            base 234 223 240
+            background 58 47 74
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        text_selected {
+            base 234 223 240
+            background 58 47 74
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        ribbon_selected {
+            base 36 27 47
+            background 255 113 181
+            emphasis_0 36 27 47
+            emphasis_1 36 27 47
+            emphasis_2 36 27 47
+            emphasis_3 36 27 47
+        }
+        ribbon_unselected {
+            base 234 223 240
+            background 58 47 74
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        table_title {
+            base 255 113 181
+            background 58 47 74
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        table_cell_selected {
+            base 234 223 240
+            background 58 47 74
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        table_cell_unselected {
+            base 234 223 240
+            background 58 47 74
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        list_selected {
+            base 234 223 240
+            background 58 47 74
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        list_unselected {
+            base 234 223 240
+            background 58 47 74
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        frame_selected {
+            base 255 113 181
+            background 0
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        frame_highlight {
+            base 153 153 219
+            background 0
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        frame_unselected {
+            base 122 109 148
+            background 0
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 39 178 202
+            emphasis_3 153 153 219
+        }
+        exit_code_success {
+            base 39 178 202
+            background 0
+            emphasis_0 213 111 169
+            emphasis_1 58 47 74
+            emphasis_2 153 153 219
+            emphasis_3 39 178 202
+        }
+        exit_code_error {
+            base 255 113 181
+            background 0
+            emphasis_0 252 167 96
+            emphasis_1 213 111 169
+            emphasis_2 153 153 219
+            emphasis_3 39 178 202
+        }
+        multiplayer_user_colors {
+            player_1 153 153 219
+            player_2 102 147 179
+            player_3 39 178 202
+            player_4 252 167 96
+            player_5 213 111 169
+            player_6 255 113 181
+            player_7 196 181 255
+            player_8 147 224 255
+            player_9 84 215 208
+            player_10 255 152 197
+        }
+    }
+}

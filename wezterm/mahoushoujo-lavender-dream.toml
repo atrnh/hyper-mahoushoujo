@@ -1,0 +1,42 @@
+# Mahou Shoujo Lavender Dream for WezTerm
+# Pale lavender background with a deep indigo foreground, leaning toward blue and violet.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+[metadata]
+name = "Mahou Shoujo Lavender Dream"
+author = "Ashley Trinh"
+origin_url = "https://github.com/atrnh/hyper-mahoushoujo"
+aliases = ["mahoushoujo-lavender-dream"]
+
+[colors]
+foreground = "#2f2a55"
+background = "#f5f2ff"
+cursor_bg = "#9999db"
+cursor_border = "#9999db"
+cursor_fg = "#2f2a55"
+selection_bg = "#ddd8f7"
+selection_fg = "#2f2a55"
+split = "#8984ae"
+compose_cursor = "#8466e0"
+
+ansi = [
+  "#ddd8f7",
+  "#e05a8e",
+  "#2a9d8f",
+  "#b07a1a",
+  "#4a86d0",
+  "#8466e0",
+  "#a46cc0",
+  "#6f6a99",
+]
+
+brights = [
+  "#8984ae",
+  "#c23a72",
+  "#167873",
+  "#935a12",
+  "#2e62a8",
+  "#6446c8",
+  "#8a4aa8",
+  "#2f2a55",
+]

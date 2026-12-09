@@ -1,0 +1,32 @@
+# Mahou Shoujo Midnight Plum palette for Starship
+# Deep plum background. The light theme's saturated colors become the everyday colors, and its pastels become the bright ones.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+#
+# Add `palette = "mahoushoujo-midnight-plum"` at the top of ~/.config/starship.toml
+# and paste the table below into it.
+
+[palettes.mahoushoujo-midnight-plum]
+background = "#241b2f"
+surface = "#3a2f4a"
+selection = "#3a2f4a"
+muted = "#7a6d94"
+foreground = "#eadff0"
+accent = "#ff71b5"
+cursor = "#ff98c5"
+
+black = "#3a2f4a"
+red = "#ff71b5"
+green = "#27b2ca"
+yellow = "#fca760"
+blue = "#6693b3"
+magenta = "#9999db"
+cyan = "#d56fa9"
+white = "#c9c3e6"
+bright_black = "#7a6d94"
+bright_red = "#ff98c5"
+bright_green = "#54d7d0"
+bright_yellow = "#fcd198"
+bright_blue = "#93e0ff"
+bright_magenta = "#c4b5ff"
+bright_cyan = "#c9acca"
+bright_white = "#ffffff"

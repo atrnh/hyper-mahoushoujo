@@ -1,0 +1,24 @@
+# Mahou Shoujo Moon Prism (Base16)
+# The original light theme: pure white with airy pastel accents.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+system: "base16"
+name: "Mahou Shoujo Moon Prism"
+author: "Ashley Trinh"
+variant: "light"
+palette:
+  base00: "#ffffff"
+  base01: "#eff4ff"
+  base02: "#dce7ff"
+  base03: "#a1a2fb"
+  base04: "#807dc3"
+  base05: "#453d40"
+  base06: "#403a68"
+  base07: "#3a3690"
+  base08: "#ff98c5"
+  base09: "#fca760"
+  base0A: "#fcd198"
+  base0B: "#54d7d0"
+  base0C: "#c9acca"
+  base0D: "#93e0ff"
+  base0E: "#9999db"
+  base0F: "#d56fa9"

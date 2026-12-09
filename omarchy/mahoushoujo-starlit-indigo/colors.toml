@@ -1,0 +1,38 @@
+# Mahou Shoujo Starlit Indigo for Omarchy
+# Deep indigo background with the light theme's pastels kept as the everyday colors.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+mode = "dark"
+
+accent = "#abc8ff"
+selection = "#2e2c5c"
+selection_background = "#2e2c5c"
+selection_foreground = "#e6e4ff"
+cursor = "#abc8ff"
+muted = "#6b6aa8"
+
+background = "#1c1b3a"
+dark_background = "#15142c"
+darker_background = "#0f0f20"
+lighter_background = "#2e2c5c"
+
+foreground = "#e6e4ff"
+dark_foreground = "#6b6aa8"
+light_foreground = "#c4c2ee"
+bright_foreground = "#ffffff"
+
+red = "#ff98c5"
+yellow = "#fcd198"
+orange = "#fcd198"
+green = "#54d7d0"
+cyan = "#c9acca"
+blue = "#93e0ff"
+magenta = "#9999db"
+brown = "#8c7669"
+
+bright_red = "#ffb8d8"
+bright_yellow = "#ffe6c2"
+bright_green = "#8beee6"
+bright_cyan = "#f0a6cf"
+bright_blue = "#c2eeff"
+bright_magenta = "#bdb8f5"

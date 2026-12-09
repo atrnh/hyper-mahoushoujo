@@ -1,0 +1,27 @@
+# Mahou Shoujo Starlit Indigo for Ghostty
+# Deep indigo background with the light theme's pastels kept as the everyday colors.
+# Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
+
+background = #1c1b3a
+foreground = #e6e4ff
+cursor-color = #abc8ff
+cursor-text = #1c1b3a
+selection-background = #2e2c5c
+selection-foreground = #e6e4ff
+
+palette = 0=#2e2c5c
+palette = 1=#ff98c5
+palette = 2=#54d7d0
+palette = 3=#fcd198
+palette = 4=#93e0ff
+palette = 5=#9999db
+palette = 6=#c9acca
+palette = 7=#c4c2ee
+palette = 8=#6b6aa8
+palette = 9=#ffb8d8
+palette = 10=#8beee6
+palette = 11=#ffe6c2
+palette = 12=#c2eeff
+palette = 13=#bdb8f5
+palette = 14=#f0a6cf
+palette = 15=#ffffff
