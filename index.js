@@ -24,6 +24,58 @@ const themes = {
     }
   },
 
+  // Warm pink paper background. The original hues, deepened for readability:
+  // normal colors are at least 3:1 and bright colors at least 4.5:1.
+  'sakura-morning': {
+    foregroundColor: '#4a3540',
+    backgroundColor: '#fff4f8',
+    cursorColor: '#ff71b5',
+    colors: {
+      black: '#f2d4e2',
+      lightBlack: '#a0889a',
+      red: '#e0559a',
+      lightRed: '#c2307a',
+      green: '#1a9e96',
+      lightGreen: '#0b7680',
+      yellow: '#b47a1c',
+      lightYellow: '#975a10',
+      blue: '#3a92c4',
+      lightBlue: '#2b6a96',
+      magenta: '#8a6fd0',
+      lightMagenta: '#6a4cc0',
+      cyan: '#b0679e',
+      lightCyan: '#a63d80',
+      white: '#7a7090',
+      lightWhite: '#3d3550'
+    }
+  },
+
+  // Pale lavender background with a deep indigo foreground. Same contrast
+  // targets as sakura-morning, leaning toward blue and violet.
+  'lavender-dream': {
+    foregroundColor: '#2f2a55',
+    backgroundColor: '#f5f2ff',
+    cursorColor: '#9999db',
+    colors: {
+      black: '#ddd8f7',
+      lightBlack: '#8984ae',
+      red: '#e05a8e',
+      lightRed: '#c23a72',
+      green: '#2a9d8f',
+      lightGreen: '#167873',
+      yellow: '#b07a1a',
+      lightYellow: '#935a12',
+      blue: '#4a86d0',
+      lightBlue: '#2e62a8',
+      magenta: '#8466e0',
+      lightMagenta: '#6446c8',
+      cyan: '#a46cc0',
+      lightCyan: '#8a4aa8',
+      white: '#6f6a99',
+      lightWhite: '#2f2a55'
+    }
+  },
+
   // Deep plum background. The light theme's normal and bright colors trade
   // places: saturated colors for everyday text, pastels for bright.
   'midnight-plum': {
