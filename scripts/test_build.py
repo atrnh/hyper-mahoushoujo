@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build  # noqa: E402
 
 EXPECTED_VARIANTS = [
-    "light",
+    "moon-prism",
     "sakura-morning",
     "lavender-dream",
     "midnight-plum",

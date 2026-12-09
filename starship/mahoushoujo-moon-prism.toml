@@ -1,11 +1,11 @@
-# Mahou Shoujo Light palette for Starship
-# The original light theme.
+# Mahou Shoujo Moon Prism palette for Starship
+# The original light theme: pure white with airy pastel accents.
 # Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 #
-# Add `palette = "mahoushoujo-light"` at the top of ~/.config/starship.toml
+# Add `palette = "mahoushoujo-moon-prism"` at the top of ~/.config/starship.toml
 # and paste the table below into it.
 
-[palettes.mahoushoujo-light]
+[palettes.mahoushoujo-moon-prism]
 background = "#ffffff"
 surface = "#eff4ff"
 selection = "#dce7ff"

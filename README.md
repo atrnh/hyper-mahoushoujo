@@ -14,7 +14,7 @@ Six variants are included: three light and three dark.
 
 | variant | background | description |
 | --- | --- | --- |
-| `light` | `#ffffff` | The original light theme. |
+| `moon-prism` | `#ffffff` | The original light theme: pure white with airy pastel accents. |
 | `sakura-morning` | `#fff4f8` | Warm pink paper background. The original colors, deepened so they're easier to read. |
 | `lavender-dream` | `#f5f2ff` | Pale lavender background with a deep indigo foreground, leaning toward blue and violet. |
 
@@ -116,15 +116,26 @@ theme "mahoushoujo-starlit-indigo"
 
 ## Development
 
-All generated theme files come from [`palettes.toml`](palettes.toml) via a zero-dependency Python 3.11+ script:
+All generated theme files come from [`palettes.toml`](palettes.toml) via a zero-dependency Python 3.11+ script. If you have [`just`](https://github.com/casey/just) installed:
 
 ```sh
-# Regenerate all targets after editing palettes.toml
-python3 scripts/build.py
+# Regenerate all targets (and prune stale files) after editing palettes.toml
+just build
 
 # Verify generated files are in sync with palettes.toml
-python3 scripts/build.py --check
+just check
 
-# Run the validation suite
+# Run the validation test suite
+just test
+
+# Run build --check, tests, and any locally installed tool validators
+just verify
+```
+
+Or invoke Python directly:
+
+```sh
+python3 scripts/build.py
+python3 scripts/build.py --check
 python3 -m unittest -v scripts/test_build.py
 ```

@@ -1,8 +1,8 @@
-// Mahou Shoujo Light for Zellij (0.42+)
-// The original light theme.
+// Mahou Shoujo Moon Prism for Zellij (0.42+)
+// The original light theme: pure white with airy pastel accents.
 // Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 themes {
-    mahoushoujo-light {
+    mahoushoujo-moon-prism {
         text_unselected {
             base 69 61 64
             background 239 244 255

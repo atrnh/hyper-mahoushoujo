@@ -1,12 +1,12 @@
-# Mahou Shoujo Light for WezTerm
-# The original light theme.
+# Mahou Shoujo Moon Prism for WezTerm
+# The original light theme: pure white with airy pastel accents.
 # Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 
 [metadata]
-name = "Mahou Shoujo Light"
+name = "Mahou Shoujo Moon Prism"
 author = "Ashley Trinh"
 origin_url = "https://github.com/atrnh/hyper-mahoushoujo"
-aliases = ["mahoushoujo-light"]
+aliases = ["mahoushoujo-moon-prism"]
 
 [colors]
 foreground = "#453d40"

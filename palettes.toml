@@ -9,10 +9,10 @@ license = "MIT"
 url = "https://github.com/atrnh/hyper-mahoushoujo"
 
 # The original light theme.
-[variants.light]
-name = "Mahou Shoujo Light"
+[variants.moon-prism]
+name = "Mahou Shoujo Moon Prism"
 mode = "light"
-description = "The original light theme."
+description = "The original light theme: pure white with airy pastel accents."
 foreground = "#453d40"
 background = "#ffffff"
 cursor = "#abc8ff"
@@ -21,7 +21,7 @@ selection_background = "#dce7ff"
 selection_foreground = "#453d40"
 accent = "#ff71b5"
 
-[variants.light.colors]
+[variants.moon-prism.colors]
 black = "#abc8ff"
 red = "#ff98c5"
 green = "#54d7d0"

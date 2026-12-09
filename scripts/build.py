@@ -10,12 +10,27 @@ from __future__ import annotations
 import argparse
 import plistlib
 import re
+import shutil
 import sys
 import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PALETTES_PATH = ROOT / "palettes.toml"
+
+TARGET_DIRS = [
+    "alacritty",
+    "base16",
+    "fzf",
+    "ghostty",
+    "iterm2",
+    "kitty",
+    "omarchy",
+    "starship",
+    "tmux",
+    "wezterm",
+    "zellij",
+]
 
 ANSI_KEYS = [
     "black",
@@ -633,6 +648,33 @@ def build_all(data: dict) -> dict[Path, bytes]:
     return outputs
 
 
+def find_unexpected_files(expected: set[Path]) -> list[Path]:
+    unexpected: list[Path] = []
+    for dirname in TARGET_DIRS:
+        target_dir = ROOT / dirname
+        if not target_dir.exists():
+            continue
+        for path in sorted(target_dir.rglob("*")):
+            if path.is_file() and path not in expected:
+                unexpected.append(path)
+    return unexpected
+
+
+def prune_stale_files(expected: set[Path]) -> list[Path]:
+    removed: list[Path] = []
+    for path in find_unexpected_files(expected):
+        path.unlink()
+        removed.append(path)
+    for dirname in TARGET_DIRS:
+        target_dir = ROOT / dirname
+        if not target_dir.exists():
+            continue
+        for subdir in sorted(target_dir.rglob("*"), reverse=True):
+            if subdir.is_dir() and not any(subdir.iterdir()):
+                shutil.rmtree(subdir)
+    return removed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate Mahou Shoujo theme files from palettes.toml.")
     parser.add_argument(
@@ -647,6 +689,7 @@ def main() -> int:
 
     validate_palette_data(data)
     outputs = build_all(data)
+    expected_paths = set(outputs.keys())
 
     if args.check:
         stale: list[str] = []
@@ -654,20 +697,30 @@ def main() -> int:
             rel = str(path.relative_to(ROOT))
             if not path.exists() or path.read_bytes() != expected:
                 stale.append(rel)
-        if stale:
-            print("Out-of-date or missing generated files:", file=sys.stderr)
-            for rel in stale:
-                print(f"  - {rel}", file=sys.stderr)
-            print("Run `python3 scripts/build.py` to regenerate.", file=sys.stderr)
+        extra = [str(p.relative_to(ROOT)) for p in find_unexpected_files(expected_paths)]
+        if stale or extra:
+            if stale:
+                print("Out-of-date or missing generated files:", file=sys.stderr)
+                for rel in stale:
+                    print(f"  - {rel}", file=sys.stderr)
+            if extra:
+                print("Unexpected stale files in target directories:", file=sys.stderr)
+                for rel in extra:
+                    print(f"  - {rel}", file=sys.stderr)
+            print("Run `just build` (or `python3 scripts/build.py`) to regenerate.", file=sys.stderr)
             return 1
         print(f"All {len(outputs)} generated theme files are up to date.")
         return 0
 
+    removed = prune_stale_files(expected_paths)
     for path, content in sorted(outputs.items()):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
 
-    print(f"Generated {len(outputs)} theme files across 11 targets.")
+    msg = f"Generated {len(outputs)} theme files across {len(TARGET_DIRS)} targets."
+    if removed:
+        msg += f" Removed {len(removed)} stale file(s)."
+    print(msg)
     return 0
 
 

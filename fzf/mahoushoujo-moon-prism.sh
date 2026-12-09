@@ -1,5 +1,5 @@
-# Mahou Shoujo Light for fzf
-# The original light theme.
+# Mahou Shoujo Moon Prism for fzf
+# The original light theme: pure white with airy pastel accents.
 # Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 # Source this file from your ~/.zshrc or ~/.bashrc.
 
