@@ -1,4 +1,4 @@
-![colors](screenshots/themecolors.png)
+![mahoushoujo: terminal previews of all six variants, Midnight Plum, Starlit Indigo, Neon Transformation, Moon Prism, Sakura Morning, and Lavender Dream](screenshots/splash.png)
 
 # mahoushoujo
 
