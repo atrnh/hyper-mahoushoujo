@@ -54,6 +54,8 @@ cp -r omarchy/mahoushoujo-starlit-indigo ~/.config/omarchy/themes/
 
 then select it with `omarchy-theme-set mahoushoujo-starlit-indigo` or the omarchy theme menu. light variants declare `mode = "light"` in `colors.toml`.
 
+each variant includes two photographic wallpapers in its `backgrounds/` directory, selected to complement its colors in `palettes.toml`; the dark variants' wallpapers are gradient-mapped to their palette. all are at least 1920×1080. copying the theme includes the wallpapers, and the build script preserves them. see [wallpaper sources](omarchy-wallpapers.md) for image credits and provenance.
+
 #### kitty
 include a theme from `kitty/` in `~/.config/kitty/kitty.conf`:
 

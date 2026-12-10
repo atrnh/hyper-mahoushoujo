@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tomllib
 import unittest
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +58,21 @@ class TestMahouShoujoThemes(unittest.TestCase):
             check=False,
         )
         self.assertEqual(result.returncode, 0, msg=result.stderr or result.stdout)
+
+    def test_pruning_preserves_wallpapers(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            theme = root / "omarchy" / "example"
+            backgrounds = theme / "backgrounds"
+            backgrounds.mkdir(parents=True)
+            wallpaper = backgrounds / "wallpaper.png"
+            wallpaper.write_bytes(b"original image asset")
+            stale = theme / "stale.toml"
+            stale.write_text("stale")
+            with patch.object(build, "ROOT", root):
+                self.assertEqual(build.prune_stale_files(set()), [stale])
+            self.assertEqual(wallpaper.read_bytes(), b"original image asset")
+            self.assertFalse(stale.exists())
 
     def test_ghostty_themes(self) -> None:
         for vid, v in self.variants.items():
