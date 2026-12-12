@@ -64,7 +64,7 @@ the dark variants use a softer omarchy accent and a deeper shade for active wind
 
 each variant includes two photographic wallpapers in its `backgrounds/` directory, selected to complement its colors in `palettes.toml`; the dark variants' wallpapers are gradient-mapped to their palette. all are at least 1920×1080. copying the theme includes the wallpapers, and the build script preserves them. see [wallpaper sources](omarchy-wallpapers.md) for image credits and provenance.
 
-the three dark variants also include [butterfly](omarchy-wallpapers.md#butterfly), a 1920×1200 illustration with a one-time intro. choose it with `omarchy background` or cycle with `omarchy theme bg next`.
+the three dark variants also include [butterfly](omarchy-wallpapers.md#butterfly) and [moonrose](artwork/moonrose/README.md), two 1920×1200 illustrations with one-time intros. keep the `backgrounds/intros/` folder when copying a theme. choose a wallpaper with `omarchy background` or cycle with `omarchy theme bg next`.
 
 #### kitty
 include a theme from `kitty/` in `~/.config/kitty/kitty.conf`:

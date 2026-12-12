@@ -14,6 +14,16 @@ The [source illustration](artwork/butterfly/source.png) adapts a supplied portra
 
 To rebuild all three pairs from the current Omarchy color files, run [`artwork/butterfly/render.sh`](artwork/butterfly/render.sh) with Bash, a C++17 compiler, ImageMagick 7 and FFmpeg with libx264. The regular theme build leaves the artwork in place.
 
+## Moonrose
+
+[Moonrose](artwork/moonrose/README.md) adapts a supplied portrait using built-in image generation. Each dark theme pairs a 1920×1200 illustration with a silent intro that plays once and settles on the still.
+
+| Variant | Still | Intro |
+| --- | --- | --- |
+| Midnight Plum | [PNG](omarchy/mahoushoujo-midnight-plum/backgrounds/3-moonrose.png) | [MP4](omarchy/mahoushoujo-midnight-plum/backgrounds/intros/3-moonrose.mp4) |
+| Starlit Indigo | [PNG](omarchy/mahoushoujo-starlit-indigo/backgrounds/3-moonrose.png) | [MP4](omarchy/mahoushoujo-starlit-indigo/backgrounds/intros/3-moonrose.mp4) |
+| Neon Transformation | [PNG](omarchy/mahoushoujo-neon-transformation/backgrounds/3-moonrose.png) | [MP4](omarchy/mahoushoujo-neon-transformation/backgrounds/intros/3-moonrose.mp4) |
+
 ## Photographs
 
 Two downloaded photographs per palette variant, selected visually for their colors and mood. Each image is at least 1920×1080, at its original resolution. Light-variant wallpapers keep their original colors; dark-variant wallpapers are gradient-mapped to their palette (see below).
