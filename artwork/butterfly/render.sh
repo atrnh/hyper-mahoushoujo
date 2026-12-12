@@ -40,5 +40,6 @@ render midnight-plum "${base[@]}" 55 lighter_background 93 muted 144 magenta \
   193 bright_magenta 241 foreground 255 bright_foreground
 render starlit-indigo "${base[@]}" 54 lighter_background 99 muted 145 magenta \
   182 bright_magenta 223 foreground 255 bright_foreground
-render neon-transformation "${base[@]}" 51 lighter_background 90 hyprland_active_border \
-  147 cyan 190 bright_red 218 bright_cyan 247 foreground 255 bright_foreground
+# Neon's ANSI red, cyan and green slots hold hot pink, orchid and sky blue.
+render neon-transformation 0 background 50 lighter_background 90 hyprland_active_border \
+  132 red 168 cyan 195 accent 225 green 242 bright_green 255 foreground
