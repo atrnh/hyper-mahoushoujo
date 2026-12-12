@@ -701,9 +701,12 @@ def find_unexpected_files(expected: set[Path]) -> list[Path]:
         if not target_dir.exists():
             continue
         for path in sorted(target_dir.rglob("*")):
-            # Wallpapers are authored assets, not generated theme configs.
+            # The theme picker preview and wallpapers are maintained separately.
             relative = path.relative_to(target_dir)
-            if dirname == "omarchy" and len(relative.parts) >= 3 and relative.parts[1] == "backgrounds":
+            if dirname == "omarchy" and (
+                (len(relative.parts) == 2 and path.name == "preview.png")
+                or (len(relative.parts) >= 3 and relative.parts[1] == "backgrounds")
+            ):
                 continue
             if path.is_file() and path not in expected:
                 unexpected.append(path)
