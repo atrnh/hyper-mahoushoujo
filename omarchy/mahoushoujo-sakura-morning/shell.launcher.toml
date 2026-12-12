@@ -1,0 +1,14 @@
+[launcher]
+background = "#fff4f8"
+background-alpha = 1.0
+text = "#4a3540"
+border = "#cd3e86 #a050af 32deg"
+border-alpha = 1.0
+scrim = "#fff4f8"
+scrim-alpha = 0.19
+selected-background = "#f2d4e2"
+selected-background-alpha = 1.0
+selected-text = "#4a3540"
+selected-border = "#b06ab9"
+selected-border-alpha = 1.0
+selected-border-width = 1

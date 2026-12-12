@@ -1,0 +1,12 @@
+[lock]
+background = "#f7f9ff"
+background-alpha = 1.0
+text = "#453d40"
+border = "#b96dc5"
+border-alpha = 1.0
+border-active = "#ff71b5 #b96dc5 32deg"
+border-error = "#fcd198"
+placeholder = "#706a6e"
+text-error = "#7c695a"
+selection = "#dce7ff"
+selection-alpha = 1.0

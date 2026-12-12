@@ -1,0 +1,6 @@
+[popups]
+background = "#292035"
+background-alpha = 1.0
+text = "#eadff0"
+border = "#d179a5 #b491ce 32deg"
+border-alpha = 1.0
