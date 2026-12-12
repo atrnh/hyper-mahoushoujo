@@ -137,6 +137,11 @@ def validate_palette_data(data: dict) -> None:
                 raise ValueError(
                     f"Variant '{vid}' field '{color_field}' is not a valid #rrggbb hex color: {v[color_field]}"
                 )
+        if "omarchy" in v:
+            for key in ("accent", "border"):
+                value = v["omarchy"].get(key)
+                if not isinstance(value, str) or not HEX_RE.fullmatch(value):
+                    raise ValueError(f"Variant '{vid}' needs a valid #rrggbb color for omarchy.{key}")
         colors = v.get("colors", {})
         for key in ANSI_KEYS:
             if key not in colors:
@@ -204,6 +209,7 @@ def render_ghostty(meta: dict, vid: str, v: dict) -> str:
 def render_omarchy(meta: dict, vid: str, v: dict) -> str:
     c = v["colors"]
     s = derived_surface_colors(v)
+    ui = v.get("omarchy")
     lines = [
         f"# {v['name']} for Omarchy",
         f"# {v['description']}",
@@ -211,7 +217,11 @@ def render_omarchy(meta: dict, vid: str, v: dict) -> str:
         "",
         f'mode = "{v["mode"]}"',
         "",
-        f'accent = "{v["accent"]}"',
+        f'accent = "{ui["accent"] if ui else v["accent"]}"',
+    ]
+    if ui:
+        lines.append(f'hyprland_active_border = "{ui["border"]}"')
+    lines += [
         f'selection = "{v["selection_background"]}"',
         f'selection_background = "{v["selection_background"]}"',
         f'selection_foreground = "{v["selection_foreground"]}"',
@@ -245,6 +255,38 @@ def render_omarchy(meta: dict, vid: str, v: dict) -> str:
         f'bright_magenta = "{c["bright_magenta"]}"',
     ]
     return "\n".join(lines) + "\n"
+
+
+def render_omarchy_shell(v: dict) -> dict[str, str]:
+    """Override only the shell sections that need separate text and border colors."""
+    border = v["omarchy"]["border"]
+    fg = v["foreground"]
+    # Omarchy replaces each section wholesale. Preserve the foreground outline
+    # for menus and tooltips, which otherwise follow hyprland_active_border too.
+    return {
+        "shell.hyprland.toml": (
+            '[hyprland]\n'
+            f'active-border = "{border}"\n'
+            f'active-border-foreground = "{fg}"\n'
+        ),
+        "shell.notifications.toml": (
+            '[notifications]\n'
+            f'background = "{v["background"]}"\n'
+            'background-alpha = 1.0\n'
+            f'text = "{fg}"\n'
+            'border = "hyprland.active-border"\n'
+            'border-alpha = 1.0\n'
+            f'countdown = "{border}"\n'
+        ),
+        "shell.image-picker.toml": (
+            '[image-picker]\n'
+            f'text = "{fg}"\n'
+            f'selected-border = "{border}"\n'
+            'selected-border-alpha = 1.0\n'
+            f'unselected-border = "{fg}"\n'
+            'unselected-border-alpha = 0.28\n'
+        ),
+    }
 
 
 def render_kitty(meta: dict, vid: str, v: dict) -> str:
@@ -634,7 +676,11 @@ def build_all(data: dict) -> dict[Path, bytes]:
     for vid, variant in data["variants"].items():
         name = f"{slug}-{vid}"
         outputs[ROOT / "ghostty" / name] = render_ghostty(meta, vid, variant).encode("utf-8")
-        outputs[ROOT / "omarchy" / name / "colors.toml"] = render_omarchy(meta, vid, variant).encode("utf-8")
+        omarchy = ROOT / "omarchy" / name
+        outputs[omarchy / "colors.toml"] = render_omarchy(meta, vid, variant).encode("utf-8")
+        if "omarchy" in variant:
+            for filename, content in render_omarchy_shell(variant).items():
+                outputs[omarchy / filename] = content.encode("utf-8")
         outputs[ROOT / "kitty" / f"{name}.conf"] = render_kitty(meta, vid, variant).encode("utf-8")
         outputs[ROOT / "wezterm" / f"{name}.toml"] = render_wezterm(meta, vid, variant).encode("utf-8")
         outputs[ROOT / "alacritty" / f"{name}.toml"] = render_alacritty(meta, vid, variant).encode("utf-8")

@@ -1,0 +1,7 @@
+[notifications]
+background = "#241b2f"
+background-alpha = 1.0
+text = "#eadff0"
+border = "hyprland.active-border"
+border-alpha = 1.0
+countdown = "#9a557f"

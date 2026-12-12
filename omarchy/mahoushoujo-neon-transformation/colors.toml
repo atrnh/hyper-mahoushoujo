@@ -4,7 +4,8 @@
 
 mode = "dark"
 
-accent = "#ff5fa8"
+accent = "#c17498"
+hyprland_active_border = "#954a6e"
 selection = "#2a2230"
 selection_background = "#2a2230"
 selection_foreground = "#fbeef4"

@@ -129,6 +129,36 @@ class TestMahouShoujoThemes(unittest.TestCase):
                 if key != "mode":
                     self.assertRegex(parsed[key], HEX_RE, msg=f"{path} invalid hex for {key}")
 
+    def test_omarchy_accent_roles(self) -> None:
+        for vid, v in self.variants.items():
+            with self.subTest(variant=vid):
+                theme = ROOT / "omarchy" / f"{self.slug}-{vid}"
+                colors = tomllib.loads((theme / "colors.toml").read_text())
+                sections = {}
+                for path in theme.glob("shell.*.toml"):
+                    sections.update(tomllib.loads(path.read_text()))
+
+                if v["mode"] == "light":
+                    self.assertEqual(colors["accent"], v["accent"])
+                    self.assertNotIn("hyprland_active_border", colors)
+                    self.assertFalse(sections)
+                    continue
+
+                ui = v["omarchy"]
+                self.assertEqual(colors["accent"], ui["accent"])
+                self.assertEqual(colors["hyprland_active_border"], ui["border"])
+                self.assertEqual(sections["hyprland"]["active-border"], ui["border"])
+                self.assertEqual(sections["hyprland"]["active-border-foreground"], v["foreground"])
+                self.assertEqual(sections["notifications"]["border"], "hyprland.active-border")
+                self.assertEqual(sections["notifications"]["countdown"], ui["border"])
+                self.assertEqual(sections["image-picker"]["selected-border"], ui["border"])
+
+                # Omarchy tints the selected menu row with 8% foreground.
+                row = build.mix(v["background"], v["foreground"], 0.08)
+                self.assertGreaterEqual(build.contrast_ratio(ui["accent"], row), 4.5)
+                self.assertGreaterEqual(build.contrast_ratio(ui["border"], v["background"]), 3)
+                self.assertLess(build.relative_luminance(ui["border"]), build.relative_luminance(ui["accent"]))
+
     def test_kitty_themes(self) -> None:
         for vid, v in self.variants.items():
             path = ROOT / "kitty" / f"{self.slug}-{vid}.conf"
