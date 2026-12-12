@@ -134,19 +134,27 @@ class TestMahouShoujoThemes(unittest.TestCase):
                 if key != "mode":
                     self.assertRegex(parsed[key], HEX_RE, msg=f"{path} invalid hex for {key}")
 
+    def omarchy_sections(self, vid: str) -> dict:
+        theme = ROOT / "omarchy" / f"{self.slug}-{vid}"
+        sections = {}
+        for path in theme.glob("shell.*.toml"):
+            section = path.name.split(".")[1]
+            parsed = tomllib.loads(path.read_text())
+            self.assertEqual(list(parsed), [section], msg=path)
+            sections.update(parsed)
+        return sections
+
     def test_omarchy_accent_roles(self) -> None:
         for vid, v in self.variants.items():
             with self.subTest(variant=vid):
                 theme = ROOT / "omarchy" / f"{self.slug}-{vid}"
                 colors = tomllib.loads((theme / "colors.toml").read_text())
-                sections = {}
-                for path in theme.glob("shell.*.toml"):
-                    sections.update(tomllib.loads(path.read_text()))
+                sections = self.omarchy_sections(vid)
 
                 if v["mode"] == "light":
                     self.assertEqual(colors["accent"], v["accent"])
                     self.assertNotIn("hyprland_active_border", colors)
-                    self.assertFalse(sections)
+                    self.assertTrue(sections.keys().isdisjoint({"hyprland", "notifications", "image-picker"}))
                     continue
 
                 ui = v["omarchy"]
@@ -158,11 +166,63 @@ class TestMahouShoujoThemes(unittest.TestCase):
                 self.assertEqual(sections["notifications"]["countdown"], ui["border"])
                 self.assertEqual(sections["image-picker"]["selected-border"], ui["border"])
 
-                # Omarchy tints the selected menu row with 8% foreground.
-                row = build.mix(v["background"], v["foreground"], 0.08)
-                self.assertGreaterEqual(build.contrast_ratio(ui["accent"], row), 4.5)
+                self.assertGreaterEqual(build.contrast_ratio(ui["accent"], v["background"]), 4.5)
                 self.assertGreaterEqual(build.contrast_ratio(ui["border"], v["background"]), 3)
                 self.assertLess(build.relative_luminance(ui["border"]), build.relative_luminance(ui["accent"]))
+
+    def test_omarchy_shell_surfaces(self) -> None:
+        for vid, v in self.variants.items():
+            with self.subTest(variant=vid):
+                sections = self.omarchy_sections(vid)
+                menu, popup = sections["menu"], sections["popups"]
+                self.assertEqual(sections["launcher"], menu)
+                self.assertEqual(sections["tooltip"], popup)
+                self.assertEqual(menu["border"], popup["border"])
+                self.assertRegex(menu["border"], r"^#[0-9a-f]{6} #[0-9a-f]{6} \d+deg$")
+                self.assertNotEqual(menu["background"], popup["background"])
+                self.assertEqual(menu["selected-background"], v["selection_background"])
+                self.assertEqual(menu["selected-background-alpha"], 1.0)
+                self.assertEqual(menu["selected-text"], v["selection_foreground"])
+                self.assertGreaterEqual(build.contrast_ratio(menu["selected-text"], menu["selected-background"]), 7)
+                self.assertGreater(menu["selected-border-width"], 0)
+
+    def test_omarchy_control_contrast(self) -> None:
+        for vid in self.variants:
+            with self.subTest(variant=vid):
+                sections = self.omarchy_sections(vid)
+                popup, controls = sections["popups"], sections["controls"]
+                self.assertGreater(controls["focus-border-width"], controls["hover-cursor-border-width"])
+                fills = {}
+                for state in ("normal", "hover-cursor", "focus", "pressed", "selected"):
+                    tint = controls[f"{state}-color"]
+                    fill = build.mix(popup["background"], tint, controls[f"{state}-fill-alpha"])
+                    fills[state] = fill
+                    self.assertGreaterEqual(build.contrast_ratio(popup["text"], fill), 4.5, msg=state)
+                    self.assertGreaterEqual(build.contrast_ratio(controls["selected-color"], fill), 4.5, msg=state)
+                self.assertEqual(len(set(fills.values())), len(fills))
+                self.assertGreaterEqual(build.contrast_ratio(controls["hover-cursor-color"], fills["hover-cursor"]), 4.5)
+
+    def test_omarchy_lock_screen(self) -> None:
+        for vid, v in self.variants.items():
+            with self.subTest(variant=vid):
+                sections = self.omarchy_sections(vid)
+                lock = sections["lock"]
+                self.assertEqual(lock["background"], sections["popups"]["background"])
+                self.assertEqual(lock["background-alpha"], 1.0)
+                self.assertEqual(lock["border-active"], sections["popups"]["border"])
+                self.assertEqual(len({lock["border"], lock["border-active"], lock["border-error"]}), 3)
+                warning = v["colors"]["yellow"]
+                self.assertEqual(lock["border-error"], warning)
+                if build.contrast_ratio(warning, lock["background"]) >= 4.6:
+                    self.assertEqual(lock["text-error"], warning)
+                else:
+                    red, green, blue = build.hex_to_rgb(lock["text-error"])
+                    self.assertGreater(red, green)
+                    self.assertGreater(green, blue)
+                for role in ("text", "placeholder", "text-error"):
+                    self.assertGreaterEqual(build.contrast_ratio(lock[role], lock["background"]), 4.5, msg=role)
+                self.assertEqual(lock["selection-alpha"], 1.0)
+                self.assertGreaterEqual(build.contrast_ratio(lock["text"], lock["selection"]), 4.5)
 
     def test_kitty_themes(self) -> None:
         for vid, v in self.variants.items():
