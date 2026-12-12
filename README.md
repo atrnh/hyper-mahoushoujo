@@ -56,7 +56,9 @@ then select it with `omarchy-theme-set mahoushoujo-starlit-indigo` or the omarch
 
 the dark variants use a softer accent for selected text and a deeper shade for active window borders, popup outlines, and notification timers. neon transformation uses lavender and violet for these roles alongside its hot pink terminal accent. edit `accent` and `border` under `[variants.<variant>.omarchy]` in `palettes.toml` to tune them independently of the other targets. keep the generated `shell.*.toml` files alongside `colors.toml` when installing.
 
-each variant includes two photographic wallpapers in its `backgrounds/` directory, selected to complement its colors in `palettes.toml`; the dark variants' wallpapers are gradient-mapped to their palette. all are at least 1920×1080. copying the theme includes the wallpapers, and the build script preserves them. see [wallpaper sources](omarchy-wallpapers.md) for image credits and provenance.
+each variant includes two photographic wallpapers in its `backgrounds/` directory. each dark theme also includes **moonrose**, an illustrated wallpaper with a silent, 4.5-second intro. choose `3-moonrose.png` in the background picker to see it play once and settle on the still. keep the `backgrounds/intros/` folder when copying the theme.
+
+the build script preserves these assets. see [wallpaper sources](omarchy-wallpapers.md) for credits and [moonrose](artwork/moonrose/README.md) for playback and rendering instructions.
 
 #### kitty
 include a theme from `kitty/` in `~/.config/kitty/kitty.conf`:

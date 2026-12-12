@@ -1,5 +1,11 @@
 # Omarchy wallpapers
 
+## Moonrose
+
+The three dark themes include [Moonrose](artwork/moonrose/README.md), an illustration adapted from a supplied reference with built-in image generation. Each theme pairs its own `backgrounds/3-moonrose.png` with `backgrounds/intros/3-moonrose.mp4`. The silent intro plays once. The still and video share a 1920×1200 frame.
+
+## Photographs
+
 Two downloaded photographs per palette variant, selected visually for their colors and mood. Each image is at least 1920×1080, at its original resolution. Light-variant wallpapers keep their original colors; dark-variant wallpapers are gradient-mapped to their palette (see below).
 
 These assets are preserved by `scripts/build.py`; editing `palettes.toml` does not recolor them. Sources are listed for attribution and provenance; Wallhaven hosting does not establish an open license, and these photographs are not covered by the repository’s MIT license.

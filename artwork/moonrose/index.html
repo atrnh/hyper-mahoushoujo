@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moonrose · Moonlight Awakening</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: var(--foreground, #e6e4ff); font: 14px var(--font-sans, system-ui) }
+  main { max-width: 1920px; margin: auto }
+  .frame { position: relative; aspect-ratio: 8/5; overflow: hidden; border-radius: var(--radius, 8px) }
+  .frame > * { position: absolute; inset: 0; width: 100% }
+  .detail > * { transform: translate(-20%, -9%) scale(1.78); transform-origin: 73% 62% }
+  .controls { display: flex; gap: 12px; align-items: center; margin-top: 12px }
+  #play { flex: 0 0 8em; background: var(--glint); color: #100f20; font-weight: 600 }
+  input { accent-color: var(--glint); min-width: 0; flex: 1; cursor: pointer }
+  output { font-variant-numeric: tabular-nums }
+  .choices { display: flex; gap: 8px; margin-top: 10px }
+  button { flex: 1; color: inherit; font: inherit; cursor: pointer; background: none; border: 1px solid var(--border, #54495d); border-radius: var(--radius, 8px); padding: 9px 4px }
+  button[aria-pressed="true"] { border-color: var(--glint); box-shadow: inset 0 0 0 1px var(--glint) }
+  button:hover { border-color: currentColor }
+  .swatch { display: inline-block; vertical-align: -2px; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; background: linear-gradient(135deg,var(--a) 50%,var(--b) 50%) }
+  @media (max-width: 560px) {
+    body { font-size: 12px }
+    .swatch { display: block; margin: 0 auto 4px }
+  }
+</style>
+<main>
+  <div class="frame" role="img" aria-label="Beneath the moon, a figure holds a rose by its stem, with only the tops of her fingers catching the light. A few stars fade toward the edges.">
+    <img src="../../omarchy/mahoushoujo-starlit-indigo/backgrounds/3-moonrose.png" alt="">
+    <img hidden src="../../omarchy/mahoushoujo-midnight-plum/backgrounds/3-moonrose.png" alt="">
+    <img hidden src="../../omarchy/mahoushoujo-neon-transformation/backgrounds/3-moonrose.png" alt="">
+    <video hidden muted playsinline preload="auto" src="../../omarchy/mahoushoujo-starlit-indigo/backgrounds/intros/3-moonrose.mp4"></video>
+    <video hidden muted playsinline preload="auto" src="../../omarchy/mahoushoujo-midnight-plum/backgrounds/intros/3-moonrose.mp4"></video>
+    <video hidden muted playsinline preload="auto" src="../../omarchy/mahoushoujo-neon-transformation/backgrounds/intros/3-moonrose.mp4"></video>
+  </div>
+  <div class="controls">
+    <button id="play">Play intro</button>
+    <input type="range" min="0" max="4.5" step="0.01" value="0" aria-label="Intro position in seconds">
+    <output>0.00 / 4.50</output>
+  </div>
+  <div class="choices" role="group" aria-label="Dark theme">
+    <button style="--a:#9999db;--b:#c2eeff"><span class="swatch"></span>Starlit Indigo</button>
+    <button style="--a:#c882ab;--b:#fcd198"><span class="swatch"></span>Midnight Plum</button>
+    <button style="--a:#ff43ad;--b:#a3eaff"><span class="swatch"></span>Neon Transformation</button>
+  </div>
+  <div class="choices" role="group" aria-label="View">
+    <button>Full wallpaper</button>
+    <button>Portrait detail</button>
+  </div>
+</main>
+<script>
+  const [themes, views] = document.querySelectorAll('.choices')
+  const frame = document.querySelector('.frame')
+  const videos = frame.querySelectorAll('video')
+  const play = document.querySelector('#play')
+  const seek = document.querySelector('input')
+  const time = document.querySelector('output')
+  let video, tick
+  function update() {
+    cancelAnimationFrame(tick)
+    seek.value = video.currentTime
+    time.value = video.currentTime.toFixed(2) + ' / 4.50'
+    play.textContent = video.ended ? 'Replay' : video.paused ? 'Play intro' : 'Pause'
+    if (video.ended) video.hidden = true
+    if (!video.paused) tick = requestAnimationFrame(update)
+  }
+  async function start() {
+    const current = video
+    try {
+      await current.play()
+      if (current !== video) return
+      video.hidden = false
+      update()
+    } catch (error) {
+      if (error.name !== 'AbortError') time.value = 'Playback unavailable'
+    }
+  }
+  play.onclick = () => {
+    if (video.paused) start()
+    else video.pause()
+  }
+  seek.oninput = () => {
+    video.pause()
+    video.hidden = false
+    video.currentTime = Number(seek.value)
+    update()
+  }
+  for (const clip of videos) {
+    clip.onpause = clip.onended = () => { if (clip === video) update() }
+  }
+  function setup(group, select) {
+    const buttons = group.querySelectorAll('button')
+    buttons.forEach((button, index) => {
+      button.onclick = () => {
+        for (const option of buttons) option.setAttribute('aria-pressed', option === button)
+        select(index, button)
+      }
+    })
+    buttons[0].click()
+  }
+  setup(themes, (index, button) => {
+    const replay = Boolean(video)
+    if (video) {
+      video.pause()
+      video.hidden = true
+    }
+    video = videos[index]
+    video.currentTime = 0
+    update()
+    frame.querySelectorAll('img').forEach((image, i) => image.hidden = i !== index)
+    document.querySelector('main').style.setProperty('--glint', button.style.getPropertyValue('--b'))
+    if (replay) start()
+  })
+  setup(views, index => frame.classList.toggle('detail', index === 1))
+</script>
+</html>
