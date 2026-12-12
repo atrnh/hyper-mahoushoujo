@@ -1,5 +1,21 @@
 # Omarchy wallpapers
 
+## Butterfly
+
+Butterfly is the second background in each dark variant. Its 4.6-second intro plays once when selected with intros enabled. A falling spark sends rings across the pool, the wings light up, and the last frame becomes the desktop. Omarchy pairs the PNG with the same filename stem in `backgrounds/intros/`. Keeping the MP4 there also keeps it out of the background list.
+
+| Variant | Still | Intro |
+| --- | --- | --- |
+| Midnight Plum | [PNG](omarchy/mahoushoujo-midnight-plum/backgrounds/2-butterfly.png) | [MP4](omarchy/mahoushoujo-midnight-plum/backgrounds/intros/2-butterfly.mp4) |
+| Starlit Indigo | [PNG](omarchy/mahoushoujo-starlit-indigo/backgrounds/2-butterfly.png) | [MP4](omarchy/mahoushoujo-starlit-indigo/backgrounds/intros/2-butterfly.mp4) |
+| Neon Transformation | [PNG](omarchy/mahoushoujo-neon-transformation/backgrounds/2-butterfly.png) | [MP4](omarchy/mahoushoujo-neon-transformation/backgrounds/intros/2-butterfly.mp4) |
+
+The [source illustration](artwork/butterfly/source.png) adapts a supplied portrait using built-in image generation and [this prompt](artwork/butterfly/prompt.txt). The [renderer](artwork/butterfly/render.cpp) animates the light, particles and water at 30 fps. The PNG uses the uncompressed final frame.
+
+To rebuild all three pairs from the current Omarchy color files, run [`artwork/butterfly/render.sh`](artwork/butterfly/render.sh) with Bash, a C++17 compiler, ImageMagick 7 and FFmpeg with libx264. The regular theme build leaves the artwork in place.
+
+## Photographs
+
 Two downloaded photographs per palette variant, selected visually for their colors and mood. Each image is at least 1920×1080, at its original resolution. Light-variant wallpapers keep their original colors; dark-variant wallpapers are gradient-mapped to their palette (see below).
 
 These assets are preserved by `scripts/build.py`; editing `palettes.toml` does not recolor them. Sources are listed for attribution and provenance; Wallhaven hosting does not establish an open license, and these photographs are not covered by the repository’s MIT license.
