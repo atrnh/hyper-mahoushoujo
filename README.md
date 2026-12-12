@@ -54,6 +54,8 @@ cp -r omarchy/mahoushoujo-starlit-indigo ~/.config/omarchy/themes/
 
 then select it with `omarchy-theme-set mahoushoujo-starlit-indigo` or the omarchy theme menu. light variants declare `mode = "light"` in `colors.toml`.
 
+the dark variants use a softer accent for selected text and a deeper shade for active window borders, popup outlines, and notification timers. edit `accent` and `border` under `[variants.<variant>.omarchy]` in `palettes.toml` to tune them independently of the other targets. keep the generated `shell.*.toml` files alongside `colors.toml` when installing.
+
 each variant includes two photographic wallpapers in its `backgrounds/` directory, selected to complement its colors in `palettes.toml`; the dark variants' wallpapers are gradient-mapped to their palette. all are at least 1920×1080. copying the theme includes the wallpapers, and the build script preserves them. see [wallpaper sources](omarchy-wallpapers.md) for image credits and provenance.
 
 #### kitty

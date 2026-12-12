@@ -1,0 +1,6 @@
+[image-picker]
+text = "#e6e4ff"
+selected-border = "#626c93"
+selected-border-alpha = 1.0
+unselected-border = "#e6e4ff"
+unselected-border-alpha = 0.28

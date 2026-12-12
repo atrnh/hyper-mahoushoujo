@@ -117,6 +117,11 @@ selection_background = "#3a2f4a"
 selection_foreground = "#eadff0"
 accent = "#ff71b5"
 
+# Omarchy uses a softer accent for text and a deeper shade for borders and timers.
+[variants.midnight-plum.omarchy]
+accent = "#c882ab"
+border = "#9a557f"
+
 [variants.midnight-plum.colors]
 black = "#3a2f4a"
 red = "#ff71b5"
@@ -149,6 +154,10 @@ selection_background = "#2e2c5c"
 selection_foreground = "#e6e4ff"
 accent = "#abc8ff"
 
+[variants.starlit-indigo.omarchy]
+accent = "#8995be"
+border = "#626c93"
+
 [variants.starlit-indigo.colors]
 black = "#2e2c5c"
 red = "#ff98c5"
@@ -179,6 +188,10 @@ cursor_text = "#141016"
 selection_background = "#2a2230"
 selection_foreground = "#fbeef4"
 accent = "#ff5fa8"
+
+[variants.neon-transformation.omarchy]
+accent = "#c17498"
+border = "#954a6e"
 
 [variants.neon-transformation.colors]
 black = "#2a2230"
