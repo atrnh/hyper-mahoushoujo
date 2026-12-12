@@ -1,14 +1,14 @@
 # Moonrose
 
-Open [the local player](index.html) in a browser and choose **Play intro**. Switch palettes to replay, drag the timeline to inspect a frame, or choose **Portrait detail** for a close-up. The figure and moon share a vertical axis 73% of the way across the frame. The left side stays open.
+Open [the local player](index.html) in a browser and choose **Play intro**. Switch palettes to replay, drag the timeline to inspect a frame, or choose **Portrait detail** or **Crescent close-up** to inspect the animation. The figure and moon share a vertical axis 73% of the way across the frame. The left side stays open.
 
-## Moonlight Awakening
+## Petal Rewind
 
-Stars flicker on, the lower rim of the moon lights up, and a falling glint carries the light to the hair. The light travels down the rose and fingers before the crescent scatters a small burst of stars.
+Seventeen rose petals drift in from the left and reassemble into the flower in her hand. A point of light traces the forehead crescent counterclockwise from the left tip to the right, starting one third of the way through the four-second intro and finishing at 2.9 seconds. The last petal lands at 3.6 seconds.
 
 Each dark theme pairs `backgrounds/3-moonrose.png` with a same-named MP4 under `backgrounds/intros/`. Select the PNG in Omarchy's background picker with animations and background intros enabled. The [Omarchy manual](https://omarchy.org/manual/backgrounds/) describes when the intro plays. There is no loop.
 
-The [renderer](render.mjs) reads each theme’s PNG and lighting colors from the repository. It outputs silent 1920×1200 H.264 video at 60 fps. The last eight of 270 frames use the original still before encoding. Video color conversion and compression can cause small differences at handoff.
+The [renderer](render.mjs) reads each theme’s PNG and lighting colors from the repository. It outputs silent 1920×1200 H.264 video at 60 fps. The last six of 240 frames use the original still before encoding. Video color conversion and compression can cause small differences at handoff.
 
 To regenerate the videos, use Node.js 20+ and FFmpeg with `libx264` and `zscale`. From the repository root, run `node artwork/moonrose/render.mjs` for all three themes, or append a variant such as `starlit-indigo` to render only that theme. The standard theme build leaves all PNGs and videos untouched.
 

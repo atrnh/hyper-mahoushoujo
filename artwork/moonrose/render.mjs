@@ -1,210 +1,309 @@
-// Moonlight Awakening. Run with Node.js and FFmpeg from any directory.
+// Petal Rewind. Run with Node.js and FFmpeg from any directory.
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { pipeline } from 'node:stream/promises'
 
-const width = 1920, height = 1200, fps = 60, duration = 4.5
-const cx = 1399, cy = 583 // forehead crescent, in the approved 16:10 composition
-const clamp = x => Math.max(0, Math.min(1, x))
-const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x))
-const pulse = x => Math.max(0, 1 - x * x) ** 3
+const W = 1920,
+  H = 1200,
+  fps = 60,
+  duration = 4
+// Petal shadow, petal rim, crescent and its surrounding light.
 const themes = {
-  'starlit-indigo': ['magenta', 'bright_blue'],
-  'midnight-plum': ['bright_red', 'bright_yellow'],
-  'neon-transformation': ['red', 'bright_green'],
+  'starlit-indigo': ['magenta', 'cursor', 'bright_blue', 'blue'],
+  'midnight-plum': ['accent', 'bright_red', 'bright_yellow', 'yellow'],
+  'neon-transformation': ['red', 'bright_red', 'bright_green', 'green'],
 }
+const clamp = (x) => Math.min(1, Math.max(0, x))
+const smooth = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x))
+const { sin, cos, PI } = Math
+// A stream of petals swept in by the same gust, each at a different depth.
+const petals = Array.from({ length: 17 }, (_, i) => ({
+  i,
+  end: 1.22 + i * 0.171,
+  length: 1.9 + 0.19 * cos(i * 3.2) + 0.22 * sin(i * 7.7),
+  angle: i === 16 ? -2.03 : i * 2.4,
+  size: 38 + 37 * (1 + sin(i * 4.2)) + (i === 3 || i === 12 ? 95 : 0),
+}))
 
-// Give each painted pixel a reveal time. The moon lights from its lower arc
-// inwards. The second wave follows the hair, rose petals, fingers and stem.
-function separate(still) {
-  const moon = [], figure = [], crescent = [], stars = new Map()
-  for (let i = 0; i < still.length; i += 3) {
-    if (still[i] === still[0] && still[i+1] === still[1] && still[i+2] === still[2]) continue
-    const x = (i / 3) % width, y = Math.floor(i / 3 / width)
-    const dx = x - cx, side = Math.abs(dx)
-    const radius = Math.hypot(x - 1402, y - 18)
-    if (radius < 236) {
-      moon.push({ i, time: .84 + .44 * (side / 226) ** 1.6 + .004 * (225 - radius) })
-    } else if (side < 18 && Math.abs(y - cy) < 17) {
-      crescent.push(i)
-    } else if (y >= 384 && side < 201 + Math.max(0, Math.min(120, (y - 680) * .52))) {
-      let time = 1.82 + (y - 400) * .00174 + .00061 * side
-      if (side < 80 && y > 700 && y < 790) {
-        time = 2.39 + .002 * Math.hypot(dx, y - 729) + .0009 * (y - 730)
-      }
-      figure.push({ i, time })
-    } else {
-      // Stars are isolated pinpoints. Group adjoining pixels for a single twinkle.
-      const adjacent = stars.get(i-3) ?? stars.get(i-3*width) ?? stars.get(i-3*width-3)
-      const star = adjacent ?? { x, y, pixels: [] }
-      star.pixels.push(i)
-      stars.set(i, star)
-    }
+// A cupped surface, wider at the lip, with a curled and slightly notched edge.
+const mesh = [],
+  faces = []
+const rows = 42,
+  cols = 32
+for (let j = 0; j <= rows; j++)
+  for (let i = 0; i <= cols; i++) {
+    const v = j / rows,
+      u = (i / cols) * 2 - 1
+    const w = sin(PI * v) ** 0.53 * (0.37 + v * 0.92)
+    const x = u * w,
+      y = 1 - 1.91 * v + 0.14 * Math.exp(-x * x * 29) * v ** 5
+    const z = 0.49 * x * x + 0.27 * y * y - 0.39 * v ** 6 + 0.11 * x * y + 0.057 * sin(8 * x) * v ** 4
+    const a = mesh.push([x, y, z, v, u]) - 1
+    if (i && j) faces.push([a - cols - 2, a - cols - 1, a], [a - cols - 2, a, a - 1])
   }
-  return { moon, figure, crescent, stars: [...new Set(stars.values())] }
-}
 
-function animate(still, [tint, light]) {
-  const { moon, figure, crescent, stars } = separate(still)
-  const background = Buffer.alloc(still.length, still.subarray(0, 3))
+// The original painted petals take over as each curled petal lands.
+const bloom = []
+for (let y = 707; y < 789; y++)
+  for (let x = 1345; x < 1464; x++) {
+    const dx = x - 1402,
+      dy = (y - 728) * 1.1,
+      r = Math.hypot(dx, dy)
+    const angle = Math.atan2(dy, dx)
+    const shell = Math.min(16, Math.floor(r / 3.7 + 0.65 * sin(4 * angle + r * 0.12)))
+    const start = 1.09 + 0.171 * shell
+    bloom.push([3 * (y * W + x), start])
+  }
+// Bend the crossing paths gently above or below the illuminated crescent.
+const clearance = new Map([
+  [6, 32],
+  [7, 14],
+  [9, 38],
+  [12, -97],
+  [14, 47],
+  [15, 32],
+])
+
+// The lighting was painted for Starlit Indigo. Scale the channel intensities
+// relative to that palette so the same shading follows each theme's colors.
+function animate(still, [petalTint, rimTint, light, glowTint]) {
   const out = new Uint8ClampedArray(still.length)
-  let seed = 1978
-  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
-  for (const s of stars) {
-    s.start = .04 + random() ** 1.65 * 1.79
-    s.echo = 3.29 + Math.hypot(s.x-cx, s.y-cy) / 1700
-    s.bright = s.pixels.length > 14 && random() < .46
-  }
-  const sparks = Array.from({ length: 44 }, (_, j) => ({
-    angle: j * 2.4, distance: 108 + 355 * random(), spin: .5 * (random() - .42),
-    delay: random() * .085, life: .51 + random() * .48,
-    size: j % 5 ? 1.6 + random() * 2 : 7 + random() * 10,
-    color: j % 3 ? light : tint,
-  }))
-  const dust = Array.from({ length: 24 }, () => ({
-    start: 1.48 + .47 * random(), spread: 290 * (random() - .5),
-    size: 1.4 + 3.5 * random(), life: .34 + .4 * random(),
-  }))
-
-  // Light is additive. Compact falloff keeps the glow local in the dark sky.
-  function glow(x, y, rx, ry, color, gain) {
-    if (gain < .003) return
-    const left = Math.max(0, Math.floor(x - rx)), right = Math.min(width, Math.ceil(x + rx))
-    const top = Math.max(0, Math.floor(y - ry)), bottom = Math.min(height, Math.ceil(y + ry))
-    for (let v = top; v < bottom; v++) {
-      const sy = 1 - ((v - y) / ry) ** 2
-      for (let u = left, i = 3 * (v * width + left); u < right; u++, i += 3) {
-        const a = sy - ((u - x) / rx) ** 2
-        if (a <= 0) continue
-        const scale = gain * a * a * a * a
-        out[i] += color[0] * scale
-        out[i+1] += color[1] * scale
-        out[i+2] += color[2] * scale
+  const scale = (color, reference, intensity) =>
+    color.map((value, c) => Math.round((value / reference[c]) * intensity[c]))
+  const petalLight = scale(petalTint, [153, 153, 219], [151, 163, 224])
+  const stemLight = scale(petalTint, [153, 153, 219], [48, 51, 77])
+  const rimLight = scale(rimTint, [171, 200, 255], [23, 30, 0])
+  const coreLight = scale(light, [194, 238, 255], [220, 247, 255])
+  const halo = scale(glowTint, [147, 224, 255], [72, 163, 255])
+  // Rasterize the turning surface at double resolution, with a depth buffer.
+  function petal(cx, cy, r, pitch, yaw, roll, alpha) {
+    const extent = Math.ceil(r * 1.45) + 1,
+      n = 4 * extent,
+      scale = 2 * r
+    const x0 = Math.round(cx) - extent,
+      y0 = Math.round(cy) - extent
+    if (x0 >= W || x0 + n / 2 < 0 || y0 >= H || y0 + n / 2 < 0 || alpha <= 0) return
+    const depth = new Float32Array(n * n).fill(-Infinity),
+      ink = new Float32Array(n * n)
+    const points = mesh.map(([x, y, z, v, u]) => {
+      const a = y * cos(pitch) - z * sin(pitch),
+        b = y * sin(pitch) + z * cos(pitch)
+      const c = x * cos(yaw) - b * sin(yaw),
+        d = x * sin(yaw) + b * cos(yaw)
+      return [
+        2 * (cx - x0) + scale * (c * cos(roll) - a * sin(roll)),
+        2 * (cy - y0) + scale * (a * cos(roll) + c * sin(roll)),
+        d,
+        v,
+        u,
+      ]
+    })
+    for (const [ia, ib, ic] of faces) {
+      const A = points[ia],
+        B = points[ib],
+        C = points[ic]
+      const [x, y, z] = A,
+        ax = B[0] - x,
+        ay = B[1] - y,
+        az = (B[2] - z) * scale
+      const bx = C[0] - x,
+        by = C[1] - y,
+        bz = (C[2] - z) * scale
+      const nx = ay * bz - az * by,
+        ny = az * bx - ax * bz,
+        nz = ax * by - ay * bx
+      if (Math.abs(nz) < 0.00001) continue
+      const light = ((nx * -0.32 - ny * 0.84 + nz * 0.39) * Math.sign(nz)) / Math.hypot(nx, ny, nz)
+      const tone =
+        0.12 +
+        0.22 * clamp(light + 0.2) +
+        0.18 * smooth((light - 0.31) * 6) +
+        0.28 * smooth((light - 0.76) * 12)
+      const right = Math.ceil(Math.max(x, B[0], C[0])),
+        bottom = Math.ceil(Math.max(y, B[1], C[1]))
+      const left = Math.floor(Math.min(x, B[0], C[0]))
+      for (let q = Math.floor(Math.min(y, B[1], C[1])); q < bottom; q++)
+        for (let p = left; p < right; p++) {
+          const s = ((p + 0.5 - x) * by - (q + 0.5 - y) * bx) / nz,
+            t = (ax * (q + 0.5 - y) - ay * (p + 0.5 - x)) / nz
+          if (s < 0 || t < 0 || s + t > 1) continue
+          const k = q * n + p,
+            h = z + (s * az + t * bz) / scale
+          if (h <= depth[k]) continue
+          depth[k] = h
+          const v = A[3] * (1 - s - t) + B[3] * s + C[3] * t,
+            u = A[4] * (1 - s - t) + B[4] * s + C[4] * t
+          const rim = smooth((Math.abs(u) - 0.91) * 12) * v + 0.25 * smooth((v - 0.93) * 15)
+          ink[k] = clamp(tone * (0.5 + 0.6 * v) + 0.35 * rim)
+        }
+    }
+    for (let y = 0; y < n; y += 2)
+      for (let x = 0; x < n; x += 2) {
+        const X = x0 + x / 2,
+          Y = y0 + y / 2,
+          k = y * n + x
+        if (X < 0 || Y < 0 || X >= W || Y >= H) continue
+        const coverage = ((ink[k] > 0) + (ink[k + 1] > 0) + (ink[k + n] > 0) + (ink[k + n + 1] > 0)) / 4
+        if (!coverage) continue
+        const tone = (ink[k] + ink[k + 1] + ink[k + n] + ink[k + n + 1]) / (4 * coverage)
+        const offset = (Y * W + X) * 3
+        for (let c = 0; c < 3; c++) {
+          const value = still[c] + petalLight[c] * tone + rimLight[c] * tone ** 4
+          out[offset + c] += (value - out[offset + c]) * coverage * alpha
+        }
       }
+  }
+
+  // Sweep through the painted crescent from its left horn, via the bottom, to the right.
+  // Measure angles from the downward vertical because screen Y increases downwards.
+  function drawFuse(time) {
+    // Use playback seconds so petal speed doesn't shift the crescent cues.
+    const start = duration / 3,
+      end = 2.9,
+      cooldown = 0.25
+    if (time >= end + cooldown) return
+    const u = clamp((time - start) / (end - start))
+    const angle = 4.88 * (u - 0.5)
+    const radius = 11.25 - 1.25 * cos(angle)
+    const cx = 1398.5,
+      cy = 579.5
+    const tipX = cx + radius * sin(angle),
+      tipY = cy + radius * cos(angle)
+    const heat = smooth((time - start + 1 / fps) / 0.08) * smooth((end + cooldown - time) / cooldown)
+    const burn = heat * (1 + 0.055 * sin(39 * time) + 0.035 * sin(67 * time))
+    for (let y = 546; y <= 615; y++)
+      for (let x = 1362; x <= 1435; x++) {
+        const k = 3 * (y * W + x)
+        if (x >= 1380 && x <= 1418 && y >= 567 && y <= 598) {
+          const position = clamp(0.5 + Math.atan2(x - cx, y - cy) / 4.88)
+          const edge = 0.08
+          const age = time - (start + position * (end - start - edge))
+          const fill = smooth(age / edge)
+          const hot = fill * burn * Math.exp(-Math.max(0, age) / 0.14)
+          for (let c = 0; c < 3; c++) {
+            const ink = still[k + c] - still[c]
+            out[k + c] = still[c] + ink * (fill + 0.68 * hot)
+          }
+        }
+        // A white-hot leading edge with a soft pool of light, confined to the forehead.
+        if (!heat) continue
+        const d2 = (x - tipX) ** 2 + (y - tipY) ** 2
+        const core = burn * Math.exp(-d2 / 6)
+        const glow = burn * (0.66 * Math.exp(-d2 / 37) + 0.23 * Math.exp(-d2 / 157))
+        for (let c = 0; c < 3; c++) out[k + c] += coreLight[c] * core + halo[c] * glow
+      }
+  }
+  return function frame(seconds) {
+    if (seconds >= duration - 0.1) return still
+    const time = seconds * 1.1
+    out.set(still)
+    drawFuse(seconds)
+    for (const [idx, start] of bloom) {
+      const amount = smooth((time - start) / 0.24)
+      for (let c = 0; c < 3; c++) out[idx + c] = still[c] + amount * (still[idx + c] - still[c])
     }
-  }
-
-  function glint(x, y, size, color, strength) {
-    if (strength < .01) return
-    glow(x, y, size * 1.7, size * 1.7, color, strength * .12)
-    glow(x, y, size * .33, size * .33, color, strength * .78)
-    glow(x, y, size, 1.2 + size * .044, color, strength * .68)
-    glow(x, y, 1.2 + size * .044, size * 1.32, color, strength * .78)
-  }
-
-  function paint(i, strength) {
-    for (let c = 0; c < 3; c++) out[i+c] = still[c] + strength * (still[i+c] - still[c])
-  }
-
-  // A falling point of light carries the reflection across the gap to the hair.
-  function moonfall(t) {
-    const u = clamp((t - 1.44) / .66)
-    const energy = smooth((t - 1.27) / .27) * smooth((2.14 - t) / .16)
-    const x = 1402 - 15 * Math.sin(Math.PI * u)
-    const y = 240 + 235 * u * u
-    for (let j = 1; j <= 24; j++) {
-      const v = Math.max(0, u - j * .009)
-      glow(1402 - 15 * Math.sin(Math.PI * v), 240 + 235 * v * v,
-        3.5, 7, light, .11 * (1 - j / 25) * energy * u)
+    // Shorten the exposed stem as the flower fills in.
+    for (let y = 744; y < 815; y++) {
+      const v = smooth((y - 744) / 24) * smooth((815 - y) / 12) * (1 - smooth((time - 2.65) / 1.3))
+      const x = 1403 - Math.round((815 - y) * 0.032)
+      for (let c = 0; c < 3; c++) out[(y * W + x) * 3 + c] += v * stemLight[c]
     }
-    glow(x, y, 70, 90, tint, .18 * energy)
-    glint(x, y, 18 + 12 * u, light, energy)
-    for (const p of dust) {
-      const f = (t - p.start) / p.life
-      if (f <= 0 || f >= 1) continue
-      const px = cx + p.spread * (.36 + f * .64)
-      const py = 236 + 220 * f ** 1.45
-      glow(px, py, p.size, p.size * 1.4, light, .85 * Math.sin(Math.PI * f))
-    }
-  }
-
-  function burst(t) {
-    const age = t - 3.28
-    const flash = pulse(age / (age < 0 ? .14 : .42))
-    const halo = pulse(age / (age < 0 ? .32 : .71))
-    glow(cx, cy, 325, 280, tint, .23 * halo)
-    glow(cx, cy, 102, 94, light, .52 * flash)
-    glow(cx, cy, 370, 4, light, .49 * flash)
-    glint(cx, cy + 2, 102 * flash + 9, light, flash)
-    for (const p of sparks) {
-      const u = (age - p.delay) / p.life
+    const queue = []
+    for (const p of petals) {
+      const u = 1 + (time - p.end) / p.length
       if (u <= 0 || u >= 1) continue
-      const travel = 1 - (1 - u) ** 3
-      const r = p.distance * travel
-      const theta = p.angle + p.spin * travel
-      const x = cx + r * Math.cos(theta)
-      const y = cy + .8 * r * Math.sin(theta) + 55 * u * u
-      const brightness = smooth(u / .13) * smooth((1 - u) / .66)
-      if (p.size >= 7) {
-        glint(x, y, p.size * (.6 + .4 * brightness), p.color, brightness)
-      } else {
-        glow(x, y, p.size, p.size, p.color, brightness)
-        glow(x, y, p.size * 4, p.size * 4, p.color, brightness * .17)
-      }
+      const { i, angle } = p
+      const coast = 1 - smooth(u / 0.76),
+        orbit = smooth((u - 0.32) / 0.68)
+      const theta = angle + orbit * 4.6
+      const reach = 1 - orbit
+      const x = 1402 - 1890 * coast + cos(theta) * (reach * (215 + 105 * sin(i * 2.7)) + i * 2.7)
+      const offset = (clearance.get(i) ?? 0) * smooth(u / 0.5) * smooth((1 - u) / 0.32)
+      const y =
+        740 +
+        offset +
+        (-112 + 340 * cos(2.27 * i) - 215 * sin(5 * u + angle)) * coast +
+        sin(theta) * (reach * (185 + 50 * cos(i * 3)) + i * 2.05) +
+        135 * sin(2 * PI * u) * reach
+      const r = 15 + p.size * (0.22 * reach + 0.78 * coast) + 12 * reach
+      queue.push({
+        x,
+        y,
+        r,
+        pitch: angle + u * 6.2,
+        yaw: sin(4 * u + i) * 1.35 + u * 2.8,
+        roll: angle + u * 4.7 + orbit * 2.9,
+        alpha: smooth((1 - u) / 0.055),
+      })
     }
-  }
-
-  return function frame(t) {
-    if (t >= 4.36) return still
-    out.set(background)
-    for (const s of stars) {
-      const rise = t - s.start
-      const twinkle = pulse((rise - .29) / .28) + .68 * pulse((t - s.echo) / .28)
-      for (const i of s.pixels) paint(i, smooth(rise / .36) + .84 * twinkle)
-      if (s.bright) glint(s.x + 1, s.y + 1, 13, light, .82 * twinkle)
-    }
-    if (t > .75) {
-      for (const p of moon) {
-        const age = t - p.time
-        paint(p.i, smooth(age / .34) + 1.15 * pulse((age - .24) / .31))
-      }
-      const rim = pulse((t - 1.38) / .66)
-      glow(1402, 212, 365, 210, tint, .18 * rim)
-      glow(1402, 240, 118, 48, light, .32 * pulse((t - 1.10) / .36))
-      glint(1402, 239, 48, light, pulse((t - 1.1) / .3))
-    }
-    if (t > 1.27 && t < 2.7) moonfall(t)
-    if (t > 1.75) {
-      for (const p of figure) {
-        const age = t - p.time
-        paint(p.i, smooth(age / .24) + .87 * pulse((age - .19) / .29))
-      }
-      glow(cx, 475, 280, 134, tint, .14 * pulse((t - 2.19) / .4))
-      glow(cx, 740, 130, 120, tint, .24 * pulse((t - 2.62) / .39))
-      glint(1379, 722, 23, light, .87 * pulse((t - 2.58) / .21))
-      glint(1398, 893, 14, light, .73 * pulse((t - 2.91) / .17))
-      const mark = smooth((t - 3.01) / .26) + pulse((t - 3.31) / .43)
-      for (const i of crescent) paint(i, mark)
-      if (t > 2.95) burst(t)
-    }
+    for (const p of queue.sort((a, b) => a.r - b.r))
+      petal(p.x, p.y, p.r, p.pitch, p.yaw, p.roll, p.alpha)
     return out
   }
 }
 
 async function render(theme) {
-  const dir = fileURLToPath(new URL('../../omarchy/mahoushoujo-' + theme + '/backgrounds/', import.meta.url))
-  const still = execFileSync('ffmpeg', ['-v', 'error', '-i', dir + '3-moonrose.png',
-    '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 8e6 })
-  if (still.length !== width * height * 3) throw Error('Expected a 1920×1200 RGB still')
+  const dir = fileURLToPath(
+    new URL('../../omarchy/mahoushoujo-' + theme + '/backgrounds/', import.meta.url),
+  )
+  const still = execFileSync(
+    'ffmpeg',
+    ['-v', 'error', '-i', dir + '3-moonrose.png', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+    { maxBuffer: 8e6 },
+  )
+  if (still.length !== W * H * 3) throw Error('Expected a 1920×1200 RGB still')
   const colors = readFileSync(dir + '../colors.toml', 'utf8')
-  const accents = themes[theme].map(key => {
-    const hex = colors.match(new RegExp('^' + key + ' = "#([0-9a-f]{6})"', 'mi'))[1]
+  const accents = themes[theme].map((key) => {
+    const hex = colors.match(new RegExp('^' + key + ' = "#([0-9a-f]{6})"', 'mi'))?.[1]
+    if (!hex) throw Error('Missing color ' + key + ' for ' + theme)
     return [...Buffer.from(hex, 'hex')]
   })
   const frame = animate(still, accents)
   const dest = dir + 'intros/3-moonrose.mp4'
   const temp = dest + '.' + process.pid + '.mp4'
   mkdirSync(dir + 'intros', { recursive: true })
-  const encoder = spawn('ffmpeg', ['-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-    '-s', width + 'x' + height, '-r', String(fps), '-i', '-', '-an',
-    '-vf', 'format=gbrp,zscale=matrix=709:range=limited,format=yuv420p',
-    '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-threads', '5',
-    '-colorspace', 'bt709', '-color_trc', 'bt709', '-color_primaries', 'bt709',
-    '-movflags', '+faststart', temp], { stdio: ['pipe', 'ignore', 'inherit'] })
+  const encoder = spawn(
+    'ffmpeg',
+    [
+      '-v',
+      'error',
+      '-f',
+      'rawvideo',
+      '-pix_fmt',
+      'rgb24',
+      '-s',
+      W + 'x' + H,
+      '-r',
+      String(fps),
+      '-i',
+      '-',
+      '-an',
+      '-vf',
+      'format=gbrp,zscale=matrix=709:range=limited,format=yuv420p',
+      '-c:v',
+      'libx264',
+      '-crf',
+      '13',
+      '-preset',
+      'fast',
+      '-threads',
+      '5',
+      '-colorspace',
+      'bt709',
+      '-color_trc',
+      'bt709',
+      '-color_primaries',
+      'bt709',
+      '-movflags',
+      '+faststart',
+      temp,
+    ],
+    { stdio: ['pipe', 'ignore', 'inherit'] },
+  )
   const exit = new Promise((resolve, reject) => {
     encoder.on('error', reject)
-    encoder.on('close', code => code === 0 ? resolve() : reject(Error('FFmpeg exit ' + code)))
+    encoder.on('close', (code) => (code === 0 ? resolve() : reject(Error('FFmpeg exit ' + code))))
   })
   function* frames() {
     for (let n = 0; n < duration * fps; n++) yield Buffer.from(frame(n / fps))

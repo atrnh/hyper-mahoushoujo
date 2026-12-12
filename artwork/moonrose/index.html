@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Moonrose · Moonlight Awakening</title>
+<title>Moonrose · Petal Rewind</title>
 <style>
   * { box-sizing: border-box }
   body { margin: 0; color: var(--foreground, #e6e4ff); font: 14px var(--font-sans, system-ui) }
@@ -11,6 +11,7 @@
   .frame { position: relative; aspect-ratio: 8/5; overflow: hidden; border-radius: var(--radius, 8px) }
   .frame > * { position: absolute; inset: 0; width: 100% }
   .detail > * { transform: translate(-20%, -9%) scale(1.78); transform-origin: 73% 62% }
+  .close > * { transform: translate(-22.85%, 1.7%) scale(7); transform-origin: 72.85% 48.3% }
   .controls { display: flex; gap: 12px; align-items: center; margin-top: 12px }
   #play { flex: 0 0 8em; background: var(--glint); color: #100f20; font-weight: 600 }
   input { accent-color: var(--glint); min-width: 0; flex: 1; cursor: pointer }
@@ -36,8 +37,8 @@
   </div>
   <div class="controls">
     <button id="play">Play intro</button>
-    <input type="range" min="0" max="4.5" step="0.01" value="0" aria-label="Intro position in seconds">
-    <output>0.00 / 4.50</output>
+    <input type="range" min="0" max="4" step="0.01" value="0" aria-label="Intro position in seconds">
+    <output>0.00 / 4.00</output>
   </div>
   <div class="choices" role="group" aria-label="Dark theme">
     <button style="--a:#9999db;--b:#c2eeff"><span class="swatch"></span>Starlit Indigo</button>
@@ -47,6 +48,7 @@
   <div class="choices" role="group" aria-label="View">
     <button>Full wallpaper</button>
     <button>Portrait detail</button>
+    <button>Crescent close-up</button>
   </div>
 </main>
 <script>
@@ -60,7 +62,7 @@
   function update() {
     cancelAnimationFrame(tick)
     seek.value = video.currentTime
-    time.value = video.currentTime.toFixed(2) + ' / 4.50'
+    time.value = video.currentTime.toFixed(2) + ' / 4.00'
     play.textContent = video.ended ? 'Replay' : video.paused ? 'Play intro' : 'Pause'
     if (video.ended) video.hidden = true
     if (!video.paused) tick = requestAnimationFrame(update)
@@ -112,6 +114,9 @@
     document.querySelector('main').style.setProperty('--glint', button.style.getPropertyValue('--b'))
     if (replay) start()
   })
-  setup(views, index => frame.classList.toggle('detail', index === 1))
+  setup(views, index => {
+    frame.classList.toggle('detail', index === 1)
+    frame.classList.toggle('close', index === 2)
+  })
 </script>
 </html>
