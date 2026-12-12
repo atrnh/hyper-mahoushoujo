@@ -1,6 +1,6 @@
 [image-picker]
-text = "#fbeef4"
-selected-border = "#954a6e"
+text = "#fff0fc"
+selected-border = "#755c94"
 selected-border-alpha = 1.0
-unselected-border = "#fbeef4"
+unselected-border = "#fff0fc"
 unselected-border-alpha = 0.28

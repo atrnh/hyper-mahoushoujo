@@ -1,5 +1,5 @@
 # Mahou Shoujo Neon Transformation for WezTerm
-# Near-black background with saturated, glowing colors.
+# Hot pink, electric blue and luminous orchid on a near-black violet background.
 # Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 
 [metadata]
@@ -9,34 +9,34 @@ origin_url = "https://github.com/atrnh/hyper-mahoushoujo"
 aliases = ["mahoushoujo-neon-transformation"]
 
 [colors]
-foreground = "#fbeef4"
-background = "#141016"
-cursor_bg = "#ff71b5"
-cursor_border = "#ff71b5"
-cursor_fg = "#141016"
-selection_bg = "#2a2230"
-selection_fg = "#fbeef4"
-split = "#6f5f78"
-compose_cursor = "#ff5fa8"
+foreground = "#fff0fc"
+background = "#110d20"
+cursor_bg = "#ff94de"
+cursor_border = "#ff94de"
+cursor_fg = "#110d20"
+selection_bg = "#3c245c"
+selection_fg = "#fff0fc"
+split = "#9584b6"
+compose_cursor = "#ff43ad"
 
 ansi = [
-  "#2a2230",
-  "#ff5fa8",
-  "#2fe0d2",
-  "#ffb057",
-  "#4fc8ff",
-  "#9f8cff",
-  "#e078c0",
-  "#d8cfe0",
+  "#3c245c",
+  "#ff43ad",
+  "#59cdff",
+  "#ff99b3",
+  "#8291ff",
+  "#b76aff",
+  "#f375ed",
+  "#e3d1f6",
 ]
 
 brights = [
-  "#6f5f78",
-  "#ff8cc6",
-  "#7ff5ec",
-  "#ffd59a",
-  "#93e0ff",
-  "#c2b6ff",
-  "#f4a8dc",
+  "#9584b6",
+  "#ff94de",
+  "#a3eaff",
+  "#ffd0da",
+  "#b2bfff",
+  "#d9a6ff",
+  "#ffb4f9",
   "#ffffff",
 ]
