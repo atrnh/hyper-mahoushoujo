@@ -56,7 +56,11 @@ then select it with `omarchy-theme-set mahoushoujo-starlit-indigo` or the omarch
 
 each variant includes a static `preview.png` for the omarchy theme selector. dark previews use the final butterfly still and light previews use the first photo. the strip shows foreground, red, yellow, green, blue, magenta, cyan, and accent on the theme’s background color. it only appears in the selector.
 
-the dark variants use a softer accent for selected text and a deeper shade for active window borders, popup outlines, and notification timers. neon transformation uses lavender and violet for these roles alongside its hot pink terminal accent. edit `accent` and `border` under `[variants.<variant>.omarchy]` in `palettes.toml` to tune them independently of the other targets. keep the generated `shell.*.toml` files alongside `colors.toml` when installing.
+keep the generated `shell.*.toml` files alongside `colors.toml` when installing. menus, the clipboard, and the emoji picker use each variant’s selection colors. popups and tooltips have a lightly tinted background and share the menu’s pink-to-violet border. controls get separate hover, focus, pressed, and selected styles.
+
+the lock screen uses an opaque password field to keep the prompt readable over any wallpaper. the active field uses the same gradient as the menus. a failed unlock uses the palette’s warning color (`yellow`) for the border and message. light variants deepen the message color for contrast.
+
+the dark variants use a softer omarchy accent and a deeper shade for active window borders and notification timers. neon transformation uses lavender and violet for these roles alongside its hot pink terminal accent. edit `accent` and `border` under `[variants.<variant>.omarchy]` in `palettes.toml` to tune them independently of the other targets.
 
 each variant includes two photographic wallpapers in its `backgrounds/` directory, selected to complement its colors in `palettes.toml`; the dark variants' wallpapers are gradient-mapped to their palette. all are at least 1920×1080. copying the theme includes the wallpapers, and the build script preserves them. see [wallpaper sources](omarchy-wallpapers.md) for image credits and provenance.
 

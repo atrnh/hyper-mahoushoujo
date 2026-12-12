@@ -8,6 +8,7 @@ Run with `--check` to verify that committed theme files match `palettes.toml`.
 from __future__ import annotations
 
 import argparse
+import json
 import plistlib
 import re
 import shutil
@@ -258,34 +259,126 @@ def render_omarchy(meta: dict, vid: str, v: dict) -> str:
 
 
 def render_omarchy_shell(v: dict) -> dict[str, str]:
-    """Override only the shell sections that need separate text and border colors."""
-    border = v["omarchy"]["border"]
-    fg = v["foreground"]
-    # Omarchy replaces each section wholesale. Preserve the foreground outline
-    # for menus and tooltips, which otherwise follow hyprland_active_border too.
+    """Omarchy replaces entire shell sections, so include each section's defaults."""
+    bg, fg = v["background"], v["foreground"]
+    selection = v["selection_background"]
+    raised = mix(bg, selection, 0.23)
+    ui = v.get("omarchy")
+    border = ui["border"] if ui else v["accent"]
+    colors = v["colors"]
+    pink, violet = colors["bright_red"], colors["bright_magenta"]
+    dark = v["mode"] == "dark"
+    focus, hover = (pink, violet) if dark else (violet, pink)
+    focus_edge = mix(border, focus, 0.54)
+    hover_edge = mix(border, hover, 0.62)
+    start, end = (focus_edge, hover_edge) if dark else (hover_edge, focus_edge)
+    gradient = f"{start} {end} 32deg"
+
+    def readable_tint(color: str, fill_alpha: float = 0.0, *other_fills: str) -> str:
+        # Some controls use the tint for both the label and its translucent fill.
+        for step in range(21):
+            ink = mix(color, fg, step / 20)
+            fills = (mix(raised, ink, fill_alpha), *other_fills)
+            if all(contrast_ratio(ink, fill) >= 4.6 for fill in fills):
+                return ink
+        return fg
+
+    # A selected button keeps its label color while pressed.
+    pressed_alpha = 0.31
+    pressed = mix(raised, hover, pressed_alpha)
+    hover_alpha, selected_alpha = 0.14, 0.25
+    warning = colors["yellow"]
+    menu = {
+        "background": bg,
+        "background-alpha": 1.0,
+        "text": fg,
+        "border": gradient,
+        "border-alpha": 1.0,
+        "scrim": bg,
+        "scrim-alpha": 0.19,
+        "selected-background": selection,
+        "selected-background-alpha": 1.0,
+        "selected-text": v["selection_foreground"],
+        "selected-border": mix(selection, focus_edge, 0.8),
+        "selected-border-alpha": 1.0,
+        "selected-border-width": 1,
+    }
+    popup = {
+        "background": raised,
+        "background-alpha": 1.0,
+        "text": fg,
+        "border": gradient,
+        "border-alpha": 1.0,
+    }
+    sections = {
+        "menu": menu,
+        "launcher": menu,
+        "popups": popup,
+        "tooltip": popup,
+        "controls": {
+            "normal-color": fg,
+            "normal-fill-alpha": 0.04,
+            "normal-border": focus_edge,
+            "normal-border-width": 1,
+            "normal-border-alpha": 0.53,
+            "hover-cursor-color": readable_tint(hover, hover_alpha),
+            "hover-cursor-fill-alpha": hover_alpha,
+            "hover-cursor-border": hover_edge,
+            "hover-cursor-border-width": 1,
+            "hover-cursor-border-alpha": 1.0,
+            "focus-color": focus,
+            "focus-fill-alpha": 0.12,
+            "focus-border": focus,
+            "focus-border-width": 2,
+            "focus-border-alpha": 1.0,
+            "selected-color": readable_tint(focus, selected_alpha, pressed),
+            "selected-fill-alpha": selected_alpha,
+            "selected-border": focus_edge,
+            "selected-border-width": 1,
+            "selected-border-alpha": 0.53,
+            "pressed-color": hover,
+            "pressed-fill-alpha": pressed_alpha,
+            "selection-color": focus,
+            "selection-fill-alpha": 0.25,
+        },
+        "lock": {
+            **popup,
+            "border": focus_edge,
+            "border-active": gradient,
+            "border-error": warning,
+            "placeholder": mix(fg, raised, 0.24),
+            "text-error": readable_tint(warning),
+            "selection": selection,
+            "selection-alpha": 1.0,
+        },
+    }
+    if ui:
+        sections["hyprland"] = {
+            "active-border": border,
+            "active-border-foreground": fg,
+        }
+        sections["notifications"] = {
+            "background": bg,
+            "background-alpha": 1.0,
+            "text": fg,
+            "border": "hyprland.active-border",
+            "border-alpha": 1.0,
+            "countdown": border,
+        }
+        sections["image-picker"] = {
+            "text": fg,
+            "selected-border": border,
+            "selected-border-alpha": 1.0,
+            "unselected-border": fg,
+            "unselected-border-alpha": 0.28,
+        }
+
+    # JSON strings and numbers are also valid TOML scalar literals.
     return {
-        "shell.hyprland.toml": (
-            '[hyprland]\n'
-            f'active-border = "{border}"\n'
-            f'active-border-foreground = "{fg}"\n'
-        ),
-        "shell.notifications.toml": (
-            '[notifications]\n'
-            f'background = "{v["background"]}"\n'
-            'background-alpha = 1.0\n'
-            f'text = "{fg}"\n'
-            'border = "hyprland.active-border"\n'
-            'border-alpha = 1.0\n'
-            f'countdown = "{border}"\n'
-        ),
-        "shell.image-picker.toml": (
-            '[image-picker]\n'
-            f'text = "{fg}"\n'
-            f'selected-border = "{border}"\n'
-            'selected-border-alpha = 1.0\n'
-            f'unselected-border = "{fg}"\n'
-            'unselected-border-alpha = 0.28\n'
-        ),
+        f"shell.{name}.toml": f"[{name}]\n" + "".join(
+            f"{key} = {json.dumps(value)}\n" for key, value in fields.items()
+        )
+        for name, fields in sections.items()
     }
 
 
@@ -678,9 +771,8 @@ def build_all(data: dict) -> dict[Path, bytes]:
         outputs[ROOT / "ghostty" / name] = render_ghostty(meta, vid, variant).encode("utf-8")
         omarchy = ROOT / "omarchy" / name
         outputs[omarchy / "colors.toml"] = render_omarchy(meta, vid, variant).encode("utf-8")
-        if "omarchy" in variant:
-            for filename, content in render_omarchy_shell(variant).items():
-                outputs[omarchy / filename] = content.encode("utf-8")
+        for filename, content in render_omarchy_shell(variant).items():
+            outputs[omarchy / filename] = content.encode("utf-8")
         outputs[ROOT / "kitty" / f"{name}.conf"] = render_kitty(meta, vid, variant).encode("utf-8")
         outputs[ROOT / "wezterm" / f"{name}.toml"] = render_wezterm(meta, vid, variant).encode("utf-8")
         outputs[ROOT / "alacritty" / f"{name}.toml"] = render_alacritty(meta, vid, variant).encode("utf-8")
