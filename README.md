@@ -54,11 +54,13 @@ cp -r omarchy/mahoushoujo-starlit-indigo ~/.config/omarchy/themes/
 
 then select it with `omarchy-theme-set mahoushoujo-starlit-indigo` or the omarchy theme menu. light variants declare `mode = "light"` in `colors.toml`.
 
+each variant includes a static `preview.png` for the omarchy theme selector. dark previews use the final butterfly still and light previews use the first photo. the strip shows foreground, red, yellow, green, blue, magenta, cyan, and accent on the theme’s background color. it only appears in the selector.
+
 the dark variants use a softer accent for selected text and a deeper shade for active window borders, popup outlines, and notification timers. neon transformation uses lavender and violet for these roles alongside its hot pink terminal accent. edit `accent` and `border` under `[variants.<variant>.omarchy]` in `palettes.toml` to tune them independently of the other targets. keep the generated `shell.*.toml` files alongside `colors.toml` when installing.
 
-each variant includes two photographic wallpapers in its `backgrounds/` directory. each dark theme also includes **moonrose**, an illustrated wallpaper with a silent, 4.5-second intro. choose `3-moonrose.png` in the background picker to see it play once and settle on the still. keep the `backgrounds/intros/` folder when copying the theme.
+each variant includes two photographic wallpapers in its `backgrounds/` directory, selected to complement its colors in `palettes.toml`; the dark variants' wallpapers are gradient-mapped to their palette. all are at least 1920×1080. copying the theme includes the wallpapers, and the build script preserves them. see [wallpaper sources](omarchy-wallpapers.md) for image credits and provenance.
 
-the build script preserves these assets. see [wallpaper sources](omarchy-wallpapers.md) for credits and [moonrose](artwork/moonrose/README.md) for playback and rendering instructions.
+the three dark variants also include [butterfly](omarchy-wallpapers.md#butterfly) and [moonrose](artwork/moonrose/README.md), two 1920×1200 illustrations with one-time intros. keep the `backgrounds/intros/` folder when copying a theme. choose a wallpaper with `omarchy background` or cycle with `omarchy theme bg next`.
 
 #### kitty
 include a theme from `kitty/` in `~/.config/kitty/kitty.conf`:
@@ -121,6 +123,8 @@ theme "mahoushoujo-starlit-indigo"
 ```
 
 ## development
+
+to refresh the omarchy selector previews after changing colors or wallpapers, run [`artwork/selector/render.sh`](artwork/selector/render.sh) after the theme build. it uses bash and imagemagick 7. the regular build preserves the previews.
 
 all generated theme files come from [`palettes.toml`](palettes.toml) via a zero-dependency python 3.11+ script. if you have [`just`](https://github.com/casey/just) installed:
 

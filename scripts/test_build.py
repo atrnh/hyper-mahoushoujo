@@ -59,7 +59,7 @@ class TestMahouShoujoThemes(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, msg=result.stderr or result.stdout)
 
-    def test_pruning_preserves_wallpapers(self) -> None:
+    def test_pruning_preserves_omarchy_artwork(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             theme = root / "omarchy" / "example"
@@ -67,11 +67,14 @@ class TestMahouShoujoThemes(unittest.TestCase):
             backgrounds.mkdir(parents=True)
             wallpaper = backgrounds / "wallpaper.png"
             wallpaper.write_bytes(b"original image asset")
+            preview = theme / "preview.png"
+            preview.write_bytes(b"theme selector preview")
             stale = theme / "stale.toml"
             stale.write_text("stale")
             with patch.object(build, "ROOT", root):
                 self.assertEqual(build.prune_stale_files(set()), [stale])
             self.assertEqual(wallpaper.read_bytes(), b"original image asset")
+            self.assertEqual(preview.read_bytes(), b"theme selector preview")
             self.assertFalse(stale.exists())
 
     def test_ghostty_themes(self) -> None:
@@ -121,6 +124,8 @@ class TestMahouShoujoThemes(unittest.TestCase):
         ]
         for vid, v in self.variants.items():
             path = ROOT / "omarchy" / f"{self.slug}-{vid}" / "colors.toml"
+            with path.with_name("preview.png").open("rb") as preview:
+                self.assertEqual(preview.read(8), b"\x89PNG\r\n\x1a\n", msg=vid)
             with path.open("rb") as f:
                 parsed = tomllib.load(f)
             self.assertEqual(parsed["mode"], v["mode"])
