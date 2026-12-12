@@ -24,7 +24,7 @@ six variants are included: three light and three dark.
 | --- | --- | --- |
 | `midnight-plum` | `#241b2f` | deep plum background. the light theme's saturated colors become the everyday colors, and its pastels become the bright ones. |
 | `starlit-indigo` | `#1c1b3a` | deep indigo background with the light theme's pastels kept as the everyday colors. |
-| `neon-transformation` | `#141016` | near-black background with saturated, glowing colors. |
+| `neon-transformation` | `#110d20` | hot pink, electric blue and luminous orchid on a near-black violet background. |
 
 ## supported tools
 
@@ -54,7 +54,7 @@ cp -r omarchy/mahoushoujo-starlit-indigo ~/.config/omarchy/themes/
 
 then select it with `omarchy-theme-set mahoushoujo-starlit-indigo` or the omarchy theme menu. light variants declare `mode = "light"` in `colors.toml`.
 
-the dark variants use a softer accent for selected text and a deeper shade for active window borders, popup outlines, and notification timers. edit `accent` and `border` under `[variants.<variant>.omarchy]` in `palettes.toml` to tune them independently of the other targets. keep the generated `shell.*.toml` files alongside `colors.toml` when installing.
+the dark variants use a softer accent for selected text and a deeper shade for active window borders, popup outlines, and notification timers. neon transformation uses lavender and violet for these roles alongside its hot pink terminal accent. edit `accent` and `border` under `[variants.<variant>.omarchy]` in `palettes.toml` to tune them independently of the other targets. keep the generated `shell.*.toml` files alongside `colors.toml` when installing.
 
 each variant includes two photographic wallpapers in its `backgrounds/` directory, selected to complement its colors in `palettes.toml`; the dark variants' wallpapers are gradient-mapped to their palette. all are at least 1920×1080. copying the theme includes the wallpapers, and the build script preserves them. see [wallpaper sources](omarchy-wallpapers.md) for image credits and provenance.
 

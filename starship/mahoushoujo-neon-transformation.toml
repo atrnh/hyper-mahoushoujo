@@ -1,32 +1,32 @@
 # Mahou Shoujo Neon Transformation palette for Starship
-# Near-black background with saturated, glowing colors.
+# Hot pink, electric blue and luminous orchid on a near-black violet background.
 # Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 #
 # Add `palette = "mahoushoujo-neon-transformation"` at the top of ~/.config/starship.toml
 # and paste the table below into it.
 
 [palettes.mahoushoujo-neon-transformation]
-background = "#141016"
-surface = "#2a2230"
-selection = "#2a2230"
-muted = "#6f5f78"
-foreground = "#fbeef4"
-accent = "#ff5fa8"
-cursor = "#ff71b5"
+background = "#110d20"
+surface = "#3c245c"
+selection = "#3c245c"
+muted = "#9584b6"
+foreground = "#fff0fc"
+accent = "#ff43ad"
+cursor = "#ff94de"
 
-black = "#2a2230"
-red = "#ff5fa8"
-green = "#2fe0d2"
-yellow = "#ffb057"
-blue = "#4fc8ff"
-magenta = "#9f8cff"
-cyan = "#e078c0"
-white = "#d8cfe0"
-bright_black = "#6f5f78"
-bright_red = "#ff8cc6"
-bright_green = "#7ff5ec"
-bright_yellow = "#ffd59a"
-bright_blue = "#93e0ff"
-bright_magenta = "#c2b6ff"
-bright_cyan = "#f4a8dc"
+black = "#3c245c"
+red = "#ff43ad"
+green = "#59cdff"
+yellow = "#ff99b3"
+blue = "#8291ff"
+magenta = "#b76aff"
+cyan = "#f375ed"
+white = "#e3d1f6"
+bright_black = "#9584b6"
+bright_red = "#ff94de"
+bright_green = "#a3eaff"
+bright_yellow = "#ffd0da"
+bright_blue = "#b2bfff"
+bright_magenta = "#d9a6ff"
+bright_cyan = "#ffb4f9"
 bright_white = "#ffffff"

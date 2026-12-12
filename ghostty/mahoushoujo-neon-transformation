@@ -1,27 +1,27 @@
 # Mahou Shoujo Neon Transformation for Ghostty
-# Near-black background with saturated, glowing colors.
+# Hot pink, electric blue and luminous orchid on a near-black violet background.
 # Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 
-background = #141016
-foreground = #fbeef4
-cursor-color = #ff71b5
-cursor-text = #141016
-selection-background = #2a2230
-selection-foreground = #fbeef4
+background = #110d20
+foreground = #fff0fc
+cursor-color = #ff94de
+cursor-text = #110d20
+selection-background = #3c245c
+selection-foreground = #fff0fc
 
-palette = 0=#2a2230
-palette = 1=#ff5fa8
-palette = 2=#2fe0d2
-palette = 3=#ffb057
-palette = 4=#4fc8ff
-palette = 5=#9f8cff
-palette = 6=#e078c0
-palette = 7=#d8cfe0
-palette = 8=#6f5f78
-palette = 9=#ff8cc6
-palette = 10=#7ff5ec
-palette = 11=#ffd59a
-palette = 12=#93e0ff
-palette = 13=#c2b6ff
-palette = 14=#f4a8dc
+palette = 0=#3c245c
+palette = 1=#ff43ad
+palette = 2=#59cdff
+palette = 3=#ff99b3
+palette = 4=#8291ff
+palette = 5=#b76aff
+palette = 6=#f375ed
+palette = 7=#e3d1f6
+palette = 8=#9584b6
+palette = 9=#ff94de
+palette = 10=#a3eaff
+palette = 11=#ffd0da
+palette = 12=#b2bfff
+palette = 13=#d9a6ff
+palette = 14=#ffb4f9
 palette = 15=#ffffff

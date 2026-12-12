@@ -1,10 +1,10 @@
 # Mahou Shoujo Neon Transformation for fzf
-# Near-black background with saturated, glowing colors.
+# Hot pink, electric blue and luminous orchid on a near-black violet background.
 # Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 # Source this file from your ~/.zshrc or ~/.bashrc.
 
 export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS:+$FZF_DEFAULT_OPTS }\
---color=bg:#141016,bg+:#2a2230,fg:#fbeef4,fg+:#fbeef4 \
---color=hl:#ff5fa8,hl+:#ff5fa8,header:#9f8cff,info:#4fc8ff \
---color=pointer:#ff5fa8,marker:#2fe0d2,prompt:#9f8cff,spinner:#e078c0 \
---color=border:#6f5f78,label:#fbeef4"
+--color=bg:#110d20,bg+:#3c245c,fg:#fff0fc,fg+:#fff0fc \
+--color=hl:#ff43ad,hl+:#ff43ad,header:#b76aff,info:#8291ff \
+--color=pointer:#ff43ad,marker:#59cdff,prompt:#b76aff,spinner:#f375ed \
+--color=border:#9584b6,label:#fff0fc"
