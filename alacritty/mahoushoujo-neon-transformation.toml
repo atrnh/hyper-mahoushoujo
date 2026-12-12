@@ -1,35 +1,35 @@
 # Mahou Shoujo Neon Transformation for Alacritty
-# Near-black background with saturated, glowing colors.
+# Hot pink, electric blue and luminous orchid on a near-black violet background.
 # Generated from palettes.toml (https://github.com/atrnh/hyper-mahoushoujo)
 
 [colors.primary]
-background = "#141016"
-foreground = "#fbeef4"
+background = "#110d20"
+foreground = "#fff0fc"
 
 [colors.cursor]
-text = "#141016"
-cursor = "#ff71b5"
+text = "#110d20"
+cursor = "#ff94de"
 
 [colors.selection]
-text = "#fbeef4"
-background = "#2a2230"
+text = "#fff0fc"
+background = "#3c245c"
 
 [colors.normal]
-black = "#2a2230"
-red = "#ff5fa8"
-green = "#2fe0d2"
-yellow = "#ffb057"
-blue = "#4fc8ff"
-magenta = "#9f8cff"
-cyan = "#e078c0"
-white = "#d8cfe0"
+black = "#3c245c"
+red = "#ff43ad"
+green = "#59cdff"
+yellow = "#ff99b3"
+blue = "#8291ff"
+magenta = "#b76aff"
+cyan = "#f375ed"
+white = "#e3d1f6"
 
 [colors.bright]
-black = "#6f5f78"
-red = "#ff8cc6"
-green = "#7ff5ec"
-yellow = "#ffd59a"
-blue = "#93e0ff"
-magenta = "#c2b6ff"
-cyan = "#f4a8dc"
+black = "#9584b6"
+red = "#ff94de"
+green = "#a3eaff"
+yellow = "#ffd0da"
+blue = "#b2bfff"
+magenta = "#d9a6ff"
+cyan = "#ffb4f9"
 white = "#ffffff"

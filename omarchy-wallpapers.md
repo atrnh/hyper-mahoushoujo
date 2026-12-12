@@ -29,7 +29,7 @@ The midnight-plum, starlit-indigo and neon-transformation wallpapers were conver
 | starlit-indigo | 0 `background` · .38 `black` · .62 `bright_black` · .82 `magenta` · 1 `accent` |
 | neon-transformation | 0 `background` · .36 `black` · .64 `cyan` · .86 `accent` · 1 `bright_cyan` |
 
-These are baked into the JPEGs; editing `palettes.toml` does not re-run the map.
+These maps are baked into the JPEGs. The Neon Transformation wallpapers use the colors from [the original wallpaper release](https://github.com/atrnh/hyper-mahoushoujo/blob/9f6b156f8b0897120f76ac4ce4f8e07176eb5c21/palettes.toml). Editing `palettes.toml` does not re-run the map.
 
 ## Validation
 
